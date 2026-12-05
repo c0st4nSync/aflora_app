@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 150"><style>@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,800&amp;family=Michroma&amp;display=swap");</style><defs>
+<radialGradient id="jw" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#d6ecff"/><stop offset=".28" stop-color="#5fa6ff"/><stop offset=".68" stop-color="#1b4fc4"/><stop offset="1" stop-color="#071f63"/></radialGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#d9e0ea"/><stop offset=".52" stop-color="#8f9cb0"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#e3e9f2"/><stop offset=".5" stop-color="#8d9ab0"/><stop offset=".56" stop-color="#f2f5fa"/><stop offset="1" stop-color="#aab6c7"/></linearGradient>
+<clipPath id="jc"><circle cx="0" cy="0" r="40"/></clipPath>
+</defs>
+<g transform="translate(70 72) scale(1.15)">
+<circle r="52" fill="url(#rg)" stroke="#7d8a9e" stroke-width="1.5"/>
+<circle r="41" fill="#0a2766"/>
+<circle r="40" fill="url(#jw)"/>
+<g clip-path="url(#jc)" fill="none" stroke="#bfe0ff" stroke-opacity=".45" stroke-width="1.6">
+<path d="M-44 14C-24 4-8 22 10 12S34 2 44 8"/><path d="M-44 24C-22 16-6 32 12 22S34 14 44 20"/><path d="M-44 34C-20 28 0 42 16 32S36 26 44 32"/></g>
+<ellipse cx="-4" cy="-20" rx="24" ry="12" fill="#fff" opacity=".55"/>
+<path d="M14 -14l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/>
+</g><g font-family="Archivo, 'Arial Black', sans-serif" font-weight="800" font-style="italic" font-size="90" style="font-stretch:125%" letter-spacing="-2">
+<text x="142" y="105" fill="#0b2a6e" transform="translate(4 5)">AFLORA</text>
+<text x="142" y="105" fill="url(#cr)" stroke="#1d55c4" stroke-width="5" paint-order="stroke" stroke-linejoin="round">AFLORA</text>
+<text x="142" y="105" fill="none" stroke="#fff" stroke-width="1.2" stroke-opacity=".8">AFLORA</text></g>
+<text x="148" y="138" font-family="Michroma, sans-serif" font-size="15.5" fill="#1d55c4" letter-spacing="2.2">MOBILE FIELD SYSTEM · AF-01</text></svg>
