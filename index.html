@@ -117,6 +117,7 @@ background:linear-gradient(180deg,var(--p1),var(--p2));border:1px solid var(--ed
 .spec b{font:10px/1.5 Michroma,sans-serif;color:var(--ink)}
 .slogan{font:22px/1.2 Michroma,sans-serif;color:transparent;-webkit-text-stroke:1px var(--blue);margin:22px 0 0;text-align:center;letter-spacing:.06em}
 .steps{padding-inline-start:22px;margin:0 0 10px}.steps li{margin:0 0 10px}.okbox{background:var(--field);border:1px solid var(--edge);border-radius:14px;padding:12px;margin:0 0 10px}.banner.inst{background:linear-gradient(180deg,#5aa0f5,#1f5fd1)}.banner .x{color:#fff;border-color:rgba(255,255,255,.5);background:transparent;width:40px;height:40px}
+.pnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:0 0 14px}.pnav .btn{justify-self:start;min-width:96px;min-height:44px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pnav .btn:last-child{justify-self:end}.pnav small{font-weight:500;opacity:.75}.pn{font:12px Michroma,sans-serif;color:var(--mut)}
 .srch input{border-radius:999px;padding-inline:18px}
 .atl{display:grid;gap:8px;margin:0 0 10px}
 .atr{display:flex;align-items:center;gap:12px;text-align:start;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px 10px;min-height:48px}
@@ -258,7 +259,7 @@ const FIELDS=[['litologia','Litologia / unidade','ex.: granito porfirítico, xis
 function renderPonto(p){const fs=imgsOf(p.id),aus=audiosOf(p.id),ats=p.atitudes||[],cad=fs.filter(f=>f.kind==='caderneta'),loc=fs.filter(f=>f.kind==='local'),has=p.e&&p.n;
 const gal=(arr,kind)=>(arr.length?'<div class="grid">'+arr.map((f,i)=>'<button data-foto="'+esc(f.id)+'" aria-label="Foto '+(i+1)+'"><img alt="" data-th="'+esc(f.id)+'"><i>'+(i+1)+'</i></button>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Nenhuma foto ainda.</p>')+
 '<div class="acts"><button class="btn p" data-cam="'+kind+'">Câmera</button><button class="btn" data-gal="'+kind+'">Da galeria</button></div>';
-$('#main').innerHTML='<h2>'+esc(p.name)+'<span class="pill">'+(p.hora?esc(p.hora):'PONTO')+'</span></h2><p class="sub">'+esc(chain(p.id).slice(0,-1).map(nodeLabel).join(' › '))+'</p>'+
+$('#main').innerHTML='<h2>'+esc(p.name)+'<span class="pill">'+(p.hora?esc(p.hora):'PONTO')+'</span></h2><p class="sub">'+esc(chain(p.id).slice(0,-1).map(nodeLabel).join(' › '))+'</p>'+navPts(p)+
 '<div class="card chrome"><h3>Coordenadas UTM</h3>'+(has?'<div class="lcd"><div class="top"><span>'+esc(p.datum||'UTM')+'</span><span>'+(p.acc?'GPS ±'+fmtNum(p.acc)+'m':'MANUAL')+'</span></div><div class="coord"><div>Zona<b>'+esc(p.zona||'—')+'</b></div><div>Altitude<b>'+(p.alt!==''&&p.alt!=null?fmtNum(p.alt)+' m':'—')+'</b></div><div>Easting (E)<b>'+esc(p.e)+'</b></div><div>Northing (N)<b>'+esc(p.n)+'</b></div></div>'+(p.lat?'<div class="ll">'+Number(p.lat).toFixed(6)+', '+Number(p.lon).toFixed(6)+'</div>':'')+'</div><div class="acts"><button class="btn" data-act="coord">Editar coordenadas</button></div>'
 :'<button class="big-add" data-act="coord">+ Adicionar coordenadas (UTM, zona e altitude)</button>')+'</div>'+
 '<div class="card chrome"><h3>Atitudes<span class="n">'+ats.length+'</span></h3>'+(ats.length?'<div class="atl">'+ats.map((a,i)=>'<button class="atr" data-at="'+i+'"><span class="lcdc">'+esc(atStr(a))+'</span><span class="s">'+esc(tipoNome(a.tipo))+(a.obs?' · '+esc(a.obs):'')+'</span></button>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Nenhuma atitude ainda. Planos em direção do mergulho / mergulho (ex.: 120/35).</p>')+'<div class="acts"><button class="btn p" data-act="atadd">+ Atitude</button></div></div>'+
@@ -270,8 +271,12 @@ $('#main').innerHTML='<h2>'+esc(p.name)+'<span class="pill">'+(p.hora?esc(p.hora
 FIELDS.map(([k,l,ph])=>'<div class="f"><label for="p_'+k+'">'+esc(l)+'</label><textarea id="p_'+k+'" data-k="'+k+'" placeholder="'+esc(ph)+'">'+esc(p[k]||'')+'</textarea></div>').join('')+
 '<p class="note">Salva sozinho enquanto você digita.</p></div>'+
 '<div class="acts"><button class="btn" data-act="copy">Copiar texto para o relatório</button><button class="btn d" data-act="delp">Apagar ponto</button></div>'+
-'<button class="btn a fab" data-act="nextp">+ Próximo ponto</button>';
+'<button class="btn a fab" data-act="nextp">+ Novo ponto</button>';
 loadThumbs().then(loadAudios)}
+function navPts(p){const c=chain(p.id).find(n=>n.type==='campo')||N[p.parent],list=[],walk=id=>kids(id).forEach(k=>k.type==='ponto'?list.push(k):walk(k.id));walk(c.id);
+const i=list.findIndex(x=>x.id===p.id),a=list[i-1],b=list[i+1];
+const lb=x=>esc(x.name)+(x.parent!==p.parent?' <small>('+esc(fmtDate(N[x.parent]?.date))+')</small>':'');
+return'<div class="pnav">'+(a?'<button class="btn" data-go="'+esc(a.id)+'" aria-label="Ponto anterior">‹ '+lb(a)+'</button>':'<span></span>')+'<span class="pn">'+(i+1)+' / '+list.length+'</span>'+(b?'<button class="btn" data-go="'+esc(b.id)+'" aria-label="Próximo ponto">'+lb(b)+' ›</button>':'<span></span>')+'</div>'}
 const urls=[];async function loadThumbs(){urls.splice(0).forEach(u=>URL.revokeObjectURL(u));for(const im of document.querySelectorAll('img[data-th]')){const t=await getOne('thumbs',im.dataset.th);if(t){const u=URL.createObjectURL(new Blob([t.data],{type:'image/jpeg'}));urls.push(u);im.src=u}}}
 
 let saveT;document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k||!N[cur])return;const p=N[cur];p[k]=e.target.value;
