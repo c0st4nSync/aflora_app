@@ -265,7 +265,7 @@ $('#main').innerHTML='<h2>'+esc(p.name)+'<span class="pill">'+(p.hora?esc(p.hora
 '<div class="card chrome"><h3>Fotos da caderneta<span class="n">'+cad.length+'</span></h3>'+gal(cad,'caderneta')+'</div>'+
 '<div class="card chrome"><h3>Fotos do local<span class="n">'+loc.length+'</span></h3>'+gal(loc,'local')+'</div>'+
 '<div class="card chrome"><h3>Notas de voz<span class="n">'+aus.length+'</span></h3>'+(aus.length?'<div class="atl">'+aus.map((a,i)=>'<div class="aur"><audio controls preload="metadata" data-au="'+esc(a.id)+'"></audio><span class="s">'+(i+1)+' · '+new Date(a.created).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(a.dur?' · '+fmtDur(a.dur):'')+'</span><button class="more" data-delau="'+esc(a.id)+'" aria-label="Apagar áudio">×</button></div>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Grave o que está vendo quando estiver com a mão ocupada.</p>')+
-'<div class="acts"><button class="btn p" data-act="rec">'+(rec?'Parar':'Gravar nota de voz')+'</button><button class="btn" data-act="aud">Anexar áudio</button></div></div>'+
+'<div class="acts"><button class="btn p" data-act="rec">'+(rec?'Parar':'Gravar nota de voz')+'</button><button class="btn" data-act="aud">Anexar áudio</button></div><button class="btn w" style="margin-top:8px" data-act="dit">'+(dict?'Parar ditado':'Ditar e transcrever para o texto')+'</button><p class="note" id="ditn">O que você falar vira texto em <b>Observações</b>.</p></div>'+
 '<div class="card chrome"><h3>Descrição</h3><div class="row f"><div><label for="pn">Nome do ponto</label><input id="pn" data-k="name" value="'+esc(p.name)+'"></div><div><label for="ph">Horário</label><input id="ph" type="time" data-k="hora" value="'+esc(p.hora||'')+'"></div></div>'+
 FIELDS.map(([k,l,ph])=>'<div class="f"><label for="p_'+k+'">'+esc(l)+'</label><textarea id="p_'+k+'" data-k="'+k+'" placeholder="'+esc(ph)+'">'+esc(p[k]||'')+'</textarea></div>').join('')+
 '<p class="note">Salva sozinho enquanto você digita.</p></div>'+
@@ -576,6 +576,19 @@ o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-bk2]').onclic
 const ins=o.querySelector('[data-ins]');if(ins)ins.onclick=async()=>{bip.prompt();const r=await bip.userChoice.catch(()=>null);bip=null;o.close();if(r?.outcome==='accepted')toast('Aflora instalado')};
 const per=o.querySelector('[data-per]');if(per)per.onclick=async()=>{let ok=false;try{ok=await navigator.storage.persist()}catch(e){}o.close();toast(ok?'Armazenamento protegido':'O navegador não liberou. Instale na Tela de Início.')}}
 
+
+/* ---------- ditado (fala vira texto) ---------- */
+let dict=null;
+function toggleDict(){if(dict){dict.stop();return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return dictHelp('Este navegador não transcreve a fala.');
+const p=N[cur],ta=$('#p_obs');let base=p.obs?p.obs.replace(/\s*$/,'')+'\n':'';const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;
+r.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}
+const txt=(fin+tmp).trim();p.obs=base+(txt?txt.charAt(0).toUpperCase()+txt.slice(1):'');const el=$('#p_obs');if(el){el.value=p.obs;el.scrollTop=el.scrollHeight}};
+r.onerror=e=>{const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'O iPhone não liberou o reconhecimento de fala aqui.':e.error==='network'?'O reconhecimento de fala precisa de internet neste aparelho.':e.error==='no-speech'?'':'Erro no ditado ('+e.error+').';if(m)dictHelp(m)};
+r.onend=async()=>{dict=null;await saveNode(p);const b=document.querySelector('[data-act=dit]');if(b){b.textContent='Ditar e transcrever para o texto';b.classList.remove('rec')}};
+try{r.start();dict=r;const b=document.querySelector('[data-act=dit]');b.textContent='Parar ditado';b.classList.add('rec');ta?.scrollIntoView({block:'center'});toast('Pode falar…')}catch(e){dictHelp('Não deu para iniciar o ditado.')}}
+function dictHelp(why){const o=sheet('<h3>Ditado</h3><p>'+esc(why)+'</p><p>Dá para fazer o mesmo pelo teclado do iPhone, que funciona até sem internet:</p><ol class="steps"><li>Toque no campo <b>Observações</b> (ou em qualquer outro).</li><li>Toque no <b>microfone</b> do teclado, no canto de baixo.</li><li>Fale; o texto aparece na hora. Toque no microfone de novo para parar.</li></ol><p class="note">Sem o microfone no teclado? Ative em Ajustes › Geral › Teclado › Ativar Ditado.</p><div class="acts"><button class="btn p" data-c>Entendi</button></div>');o.querySelector('[data-c]').onclick=o.close}
+
 /* ---------- cliques ---------- */
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.closest('.ov'))return;const d=t.dataset;
 if(d.go)return go(d.go);if(d.at!=null)return atSheet(N[cur],+d.at);if(d.delau)return delAudio(d.delau);if(d.more)return moreMenu(d.more);if(d.foto)return viewFoto(d.foto);if(d.cam)return pick(d.cam,true);if(d.gal)return pick(d.gal,false);
@@ -583,7 +596,7 @@ const n=N[cur];switch(d.act){
 case'add':return cur==='root'?editNode('materia',null,'root'):n.type==='dia'?newPonto(n):editNode(LV[n.type].next,null,n.id);
 case'coord':return coordSheet(n);case'backup':return backupSheet();case'exportScope':return exportZip(cur);
 case'inst':return installSheet();case'insthide':meta.instHide=1;await tx(['meta'],'readwrite',t2=>t2.objectStore('meta').put({k:'instHide',v:1}));return render();
-case'atadd':return atSheet(n,null);case'map':return mapSheet(cur);case'kml':return exportKML(cur);case'rec':return toggleRec(t);case'aud':return pickAudio();
+case'dit':return toggleDict();case'atadd':return atSheet(n,null);case'map':return mapSheet(cur);case'kml':return exportKML(cur);case'rec':return toggleRec(t);case'aud':return pickAudio();
 case'nextp':return newPonto(N[n.parent]);case'delp':return delNode(n);
 case'copy':try{await navigator.clipboard.writeText(pontoText(n));toast('Texto copiado')}catch(err){const o=sheet('<h3>Texto do ponto</h3><textarea style="min-height:220px" readonly>'+esc(pontoText(n))+'</textarea><div class="acts" style="margin-top:10px"><button class="btn" data-c>Fechar</button></div>');o.querySelector('[data-c]').onclick=o.close}return}});
 $('#bk').onclick=backupSheet;
