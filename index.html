@@ -138,12 +138,20 @@ details.card summary h3{margin:0;flex:1}details.card summary .s{color:var(--mut)
 .linkb{background:none;border:0;color:var(--blue);text-decoration:underline;font-size:14px;padding:6px 0;min-height:32px}
 .calc{background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0 0 12px}.fh{font:italic 800 15px Archivo,sans-serif;color:var(--blue);margin:6px 0 8px}
 .tips{margin-top:12px;font-size:14px}.tips summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:36px;display:flex;align-items:center}.tips ul{padding-inline-start:18px;margin:6px 0 0}.tips li{margin:0 0 6px}
+.frow{display:flex;gap:12px;align-items:flex-start;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:10px;font-size:15px}.frow input{width:24px;height:24px;min-height:24px;flex:none;margin-top:2px}.frow .s{color:var(--mut);font-size:13px}
+.okt{color:#1b7a3d;font-size:13px;font-weight:700}.badt{color:var(--bad);font-size:13px;font-weight:700}a.btn{text-decoration:none;color:inherit}a.btn.p{color:#fff}a.btn.dis{opacity:.5}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.row3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cbtn{min-height:42px;width:46px;padding:0;margin-inline-start:auto;flex:none}.cbtn+.bkb{margin-inline-start:0}
+.cmp{width:min(78vw,300px);margin:0 auto 12px}.cmp svg{width:100%;height:auto;display:block}#rose{transition:transform .12s linear;transform-origin:0 0;transform-box:view-box}.cr{font:700 16px Archivo,sans-serif;fill:#0f1d33}.cr.n{fill:#e0561b;font-size:20px}.cr.s{font:10px Michroma,sans-serif;fill:#4b5b72}
+.vsw{display:flex;gap:6px}.vsw .btn{min-height:46px;width:48px;padding:0;flex:none;margin:8px 0}
+.viewer,.viewer *{touch-action:none}.viewer input,.viewer button{touch-action:manipulation}
+html{touch-action:manipulation}
 .srch input{border-radius:999px;padding-inline:18px}
 .atl{display:grid;gap:8px;margin:0 0 10px}
 .atr{display:flex;align-items:center;gap:12px;text-align:start;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px 10px;min-height:48px}
 .atr .s,.aur .s{color:var(--mut);font-size:14px}
 .lcdc{font:20px "Share Tech Mono",monospace;background:linear-gradient(180deg,#c3d1a6,#a7b98a);color:#18240f;border-radius:6px;padding:2px 8px;white-space:nowrap;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
-.aur{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px}
+.aur{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 8px;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px}
 .aur audio{width:100%;height:40px;grid-column:1/-1}
 .btn.rec{background:radial-gradient(120% 140% at 50% -10%,#ffd0c8 0,#ff6a55 25%,#d42b17 60%,#8a1407 100%);border-color:#8a1407}
 .mapsheet{max-width:900px}
@@ -171,7 +179,7 @@ details.card summary h3{margin:0;flex:1}details.card summary .s{color:var(--mut)
 <g clip-path="url(#jc)" fill="none" stroke="#bfe0ff" stroke-opacity=".45" stroke-width="1.6"><path d="M-44 14C-24 4-8 22 10 12S34 2 44 8"/><path d="M-44 24C-22 16-6 32 12 22S34 14 44 20"/><path d="M-44 34C-20 28 0 42 16 32S36 26 44 32"/></g>
 <ellipse cx="-4" cy="-20" rx="24" ry="12" fill="#fff" opacity=".55"/><path d="M14 -14l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/></g>
 <g font-family="Archivo,'Arial Black',sans-serif" font-weight="800" font-style="italic" font-size="78" style="font-stretch:125%" letter-spacing="-2">
-<text x="112" y="80" fill="#0b2a6e" transform="translate(3 4)">AFLORA</text><text x="112" y="80" fill="url(#cr)" stroke="#1d55c4" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">AFLORA</text></g></svg><button class="btn bkb" id="bk" type="button"><span class="dot"></span>Backup</button></div>
+<text x="112" y="80" fill="#0b2a6e" transform="translate(3 4)">AFLORA</text><text x="112" y="80" fill="url(#cr)" stroke="#1d55c4" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">AFLORA</text></g></svg><button class="btn cbtn" id="cmpb" type="button" aria-label="Bússola"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4l3 8h-6z" fill="#e0561b"/><path d="M12 20l-3-8h6z" fill="currentColor"/></svg></button><button class="btn bkb" id="bk" type="button"><span class="dot"></span>Backup</button></div>
 <nav class="crumbs" id="crumbs" aria-label="Caminho"></nav>
 </header>
 <main id="main"><p class="sub">Abrindo…</p></main>
@@ -225,7 +233,7 @@ const pin='<svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><c
 
 function subOf(n){if(n.type==='ponto'){const f=imgsOf(n.id).length;const c=n.e&&n.n?esc(n.zona||'')+' · '+esc(n.e)+' E · '+esc(n.n)+' N':'sem coordenadas';return (n.hora?esc(n.hora)+' · ':'')+c+' · '+f+(f===1?' foto':' fotos')}
 const k=kids(n.id),nx=LV[n.type].next,p=descend(n.id,'ponto').length;let s=k.length+' '+(k.length===1?LV[nx].one:LV[nx].many).toLowerCase();
-if(n.type!=='dia')s+=' · '+p+(p===1?' ponto':' pontos');return s}
+if(n.type!=='dia')s+=' · '+p+(p===1?' ponto':' pontos');if(n.type==='campo')s+=' · '+esc(semOf(n));return s}
 
 function renderList(){const isRoot=cur==='root',n=N[cur],type=isRoot?'materia':LV[n.type].next,L=LV[type],items=kids(cur);
 let h='';
@@ -255,11 +263,11 @@ function editNode(type,node,parent){const L=LV[type],isDia=type==='dia';
 const o=sheet('<h3>'+(node?'Editar ':(type==='materia'||isDia?'Nova ':'Novo '))+esc(L.one.toLowerCase())+'</h3><form>'+
 (isDia?'<div class="f"><label for="fd">Data</label><input id="fd" type="date" required value="'+esc(node?.date||today())+'"></div><div class="f"><label for="fn">Nome (opcional)</label><input id="fn" placeholder="ex.: Dia 1, Serra do Cipó" value="'+esc(node?.name||'')+'"></div>'
 :'<div class="f"><label for="fn">Nome</label><input id="fn" required placeholder="'+(type==='materia'?'ex.: Petrologia Ígnea':type==='campo'?'ex.: Quadrilátero Ferrífero':'ex.: P01')+'" value="'+esc(node?.name||'')+'"></div>')+
-(type==='campo'?'<div class="f"><label for="fl">Local / região (opcional)</label><input id="fl" value="'+esc(node?.local||'')+'"></div><div class="f"><label for="fp">Prefixo dos pontos (opcional)</label><input id="fp" placeholder="ex.: TC1 → TC1-01, TC1-02" value="'+esc(node?.prefixo||'')+'"></div><label class="chk"><input type="checkbox" id="fe"'+(node?.estrat?' checked':'')+'> Usar estratigrafia (sequência de fácies) neste campo</label>':'')+
+(type==='campo'?'<div class="f"><label for="fl">Local / região (opcional)</label><input id="fl" value="'+esc(node?.local||'')+'"></div><div class="f"><label for="fsm">Semestre</label><input id="fsm" placeholder="'+esc(node?semAuto(node):(()=>{const t=new Date();return t.getFullYear()+'.'+(t.getMonth()<7?1:2)})())+' (automático)" value="'+esc(node?.semestre||'')+'"></div><div class="f"><label for="fp">Prefixo dos pontos (opcional)</label><input id="fp" placeholder="ex.: TC1 → TC1-01, TC1-02" value="'+esc(node?.prefixo||'')+'"></div><label class="chk"><input type="checkbox" id="fe"'+(node?.estrat?' checked':'')+'> Usar estratigrafia (sequência de fácies) neste campo</label>':'')+
 '<div class="acts"><button type="button" class="btn" data-x>Cancelar</button><button class="btn p">Salvar</button></div></form>');
 const f=o.querySelector('form');setTimeout(()=>o.querySelector(isDia?'#fd':'#fn').focus(),50);o.querySelector('[data-x]').onclick=o.close;
 f.onsubmit=async e=>{e.preventDefault();const name=o.querySelector('#fn').value.trim();if(!isDia&&!name)return;
-const n=node||{id:uid(),type,parent,created:Date.now()};n.name=name;if(isDia)n.date=o.querySelector('#fd').value||today();if(type==='campo'){n.local=o.querySelector('#fl').value.trim();n.estrat=o.querySelector('#fe').checked;n.prefixo=o.querySelector('#fp').value.trim()}
+const n=node||{id:uid(),type,parent,created:Date.now()};n.name=name;if(isDia)n.date=o.querySelector('#fd').value||today();if(type==='campo'){n.local=o.querySelector('#fl').value.trim();n.estrat=o.querySelector('#fe').checked;n.prefixo=o.querySelector('#fp').value.trim();n.semestre=o.querySelector('#fsm').value.trim()}
 await saveNode(n);o.close();if(!node&&type!=='materia')go(n.id);else render()}}
 
 async function newPonto(dia){const campo=N[dia.parent];const nums=descend(campo?campo.id:dia.id,'ponto').map(p=>parseInt((p.name.match(/(\d+)\s*$/)||[])[1])).filter(x=>!isNaN(x));
@@ -276,10 +284,11 @@ o.querySelector('[data-e]').onclick=()=>{o.close();n.type==='ponto'?go(id):editN
 const x=o.querySelector('[data-x2]');if(x)x.onclick=()=>{o.close();exportZip(id)}}
 
 /* ---------- ponto ---------- */
+const UNITS=[['u_sgr','Supergrupo','ex.: Minas'],['u_grp','Grupo','ex.: Itabira'],['u_sgp','Subgrupo',''],['u_fm','Formação','ex.: Cauê'],['u_mb','Membro',''],['u_cam','Camada / unidade informal','']];
 const FIELDS=[['ref','Referência geográfica'],['est_unid','Unidade esperada'],['est_atit','Atitude geral das camadas'],['tipo','Tipo de afloramento'],['dim_h','Altura (m)'],['dim_e','Extensão (m)'],['alter','Grau de alteração'],['morf','Morfologia'],['descricao','Observações do afloramento'],
 ['litologia','Litologia (anotação antiga)'],['croq_or','Orientação do croqui'],['croq_esc','Escala do croqui'],['estruturas','Notas sobre as estruturas'],['amostras','Amostras'],
-['rocha','Nome da rocha'],['unidade','Unidade litoestratigráfica'],['contexto','Contexto deformacional'],['interp','Outras interpretações'],['obs','Observações']];
-const REFS=['Corte de estrada','Drenagem / leito de rio','Encosta','Lajedo','Topo de morro','Cava / mina','Pedreira','Trilha'],ALTER=['Rocha sã','Pouco alterada','Moderadamente alterada','Muito alterada','Saprolito','Solo'];
+['rocha','Nome da rocha'],...UNITS.map(u=>[u[0],u[1]]),['unidade','Unidade litoestratigráfica'],['contexto','Contexto deformacional'],['interp','Outras interpretações'],['obs','Observações']];
+const REFS=['Corte de estrada','Drenagem / leito de rio','Margem de rio','Cachoeira','Encosta','Lajedo','Topo de morro','Talude','Voçoroca','Barranco','Cava / mina','Pedreira','Trilha','Fazenda / propriedade'],ALTER=['Rocha sã','Pouco alterada','Moderadamente alterada','Muito alterada','Saprolito','Solo'];
 const lab=(id,t)=>'<label for="'+id+'">'+t+'</label>';
 const tin=(p,k,l,ph,o={})=>'<div class="f">'+lab('p_'+k,l)+'<input id="p_'+k+'" data-k="'+k+'"'+(o.list?' list="'+o.list+'"':'')+(o.im?' inputmode="'+o.im+'"':'')+' placeholder="'+esc(ph||'')+'" value="'+esc(p[k]||'')+'"></div>';
 const tta=(p,k,l,ph)=>'<div class="f">'+lab('p_'+k,l)+'<textarea id="p_'+k+'" data-k="'+k+'" placeholder="'+esc(ph||'')+'">'+esc(p[k]||'')+'</textarea></div>';
@@ -303,20 +312,20 @@ const sec=(t,body,n)=>'<div class="card chrome"><h3>'+t+(n!=null?'<span class="n
 $('#main').innerHTML='<h2>'+esc(p.name)+'<span class="pill">'+(p.hora?esc(p.hora):'PONTO')+'</span></h2><p class="sub">'+esc(chain(p.id).slice(0,-1).map(nodeLabel).join(' › '))+'</p>'+navPts(p)+
 '<datalist id="refs">'+REFS.map(r=>'<option value="'+r+'">').join('')+'</datalist>'+
 sec('Identificação e localização','<div class="row f"><div>'+lab('pn','Número do ponto')+'<input id="pn" data-k="name" value="'+esc(p.name)+'"></div><div>'+lab('ph','Horário')+'<input id="ph" type="time" data-k="hora" value="'+esc(p.hora||'')+'"></div></div>'+
-(has?'<div class="lcd"><div class="top"><span>'+esc(p.datum||'UTM')+'</span><span>'+(p.acc?'GPS ±'+fmtNum(p.acc)+'m':'MANUAL')+'</span></div><div class="coord"><div>Zona<b>'+esc(p.zona||'—')+'</b></div><div>Altitude<b>'+(p.alt!==''&&p.alt!=null?fmtNum(p.alt)+' m':'—')+'</b></div><div>Easting (E)<b>'+esc(p.e)+'</b></div><div>Northing (N)<b>'+esc(p.n)+'</b></div></div>'+(p.lat?'<div class="ll">'+Number(p.lat).toFixed(6)+', '+Number(p.lon).toFixed(6)+'</div>':'')+'</div><div class="acts" style="margin-bottom:12px"><button class="btn" data-act="coord">Editar coordenadas</button></div>'
+(has?'<div class="lcd"><div class="top"><span>'+esc(p.datum||'UTM')+'</span><span>'+(p.acc?'GPS ±'+fmtNum(p.acc)+'m':'MANUAL')+'</span></div><div class="coord"><div>Zona<b>'+esc(p.zona||'—')+'</b></div><div>Altitude<b>'+(p.alt!==''&&p.alt!=null?fmtNum(p.alt)+' m':'—')+'</b></div><div>Easting (E)<b>'+esc(p.e)+'</b></div><div>Northing (N)<b>'+esc(p.n)+'</b></div>'+(ll=>ll?'<div>Latitude<b>'+ll.lat.toFixed(6)+'</b></div><div>Longitude<b>'+ll.lon.toFixed(6)+'</b></div></div><div class="ll">'+dms(ll.lat,'NS')+'  '+dms(ll.lon,'EW')+'</div>':'</div>')(llOf(p))+'</div><div class="acts" style="margin-bottom:12px"><button class="btn" data-act="coord">Editar coordenadas</button></div>'
 :'<button class="big-add" data-act="coord" style="margin-bottom:12px">+ Adicionar coordenadas (UTM, zona e altitude)</button>')+tin(p,'ref','Referência geográfica','ex.: corte de estrada, drenagem, encosta',{list:'refs'}))+
-sec('Visão geral do afloramento','<div class="row">'+tsel(p,'tipo','Tipo',['In situ','Bloco rolado','Matacão','Saprolito'])+tsel(p,'alter','Grau de alteração',ALTER)+'</div><div class="row">'+tin(p,'dim_h','Altura (m)','3',{im:'decimal'})+tin(p,'dim_e','Extensão (m)','20',{im:'decimal'})+'</div>'+tin(p,'morf','Morfologia','ex.: lajedo, paredão, corte vertical')+tta(p,'descricao','Observações do afloramento',''))+
+sec('Visão geral do afloramento','<div class="row">'+tselC(p,'tipo','Tipo de afloramento',TIPOS_AF)+tselC(p,'alter','Grau de alteração',ALTER)+'</div><div class="row">'+tin(p,'dim_h','Altura (m)','3',{im:'decimal'})+tin(p,'dim_e','Extensão (m)','20',{im:'decimal'})+'</div>'+tin(p,'morf','Morfologia','ex.: lajedo, paredão, corte vertical')+tta(p,'descricao','Observações do afloramento',''))+
 sec('Descrição litológica (dado absoluto)','<p class="note" style="margin:-4px 0 10px">Separe o que você vê do que interpreta. Um bloco por litotipo.</p>'+(p.litologia?'<p class="note"><b>Anotação antiga:</b> '+esc(p.litologia)+'</p>':'')+
 (lito.length?'<div class="atl">'+lito.map((l,i)=>'<button class="atr" data-lit="'+i+'"><span><b>'+esc(l.nome||'Litotipo')+'</b><br><span class="s">'+esc(litStr(l)||'toque para descrever')+'</span></span></button>').join('')+'</div>':'')+'<div class="acts"><button class="btn p" data-act="litadd">+ Litotipo</button></div>',lito.length)+
 (estratOn(p)?estratCard(p):'')+
 sec('Croqui geológico','<p class="note" style="margin:-4px 0 10px">Perfil ou planta com orientação, escala, legenda e onde foram tiradas medidas e fotos.</p>'+gal(cro,'croqui','<button class="btn p" data-act="croq">Desenhar croqui</button>')+'<div class="row" style="margin-top:12px">'+tin(p,'croq_or','Orientação','ex.: NW – SE')+tin(p,'croq_esc','Escala','ex.: 1 cm = 1 m')+'</div>',cro.length)+
 sec('Medidas estruturais','<div class="f">'+lab('p_notacao','Notação')+'<select id="p_notacao" data-k="notacao"><option value="Clar"'+(rhr?'':' selected')+'>Clar (dir. do mergulho / mergulho)</option><option value="RHR"'+(rhr?' selected':'')+'>RHR (direção / mergulho, regra da mão direita)</option></select></div>'+
-(ats.length?'<div class="atl">'+ats.map((a,i)=>'<button class="atr" data-at="'+i+'"><span class="lcdc">'+esc(atStr(a))+'</span><span class="s">'+esc(tipoNome(a.tipo))+(a.obs?' · '+esc(a.obs):'')+'</span></button>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Nenhuma medida ainda.</p>')+'<div class="acts"><button class="btn p" data-act="atadd">+ Medida</button></div>'+tta(p,'estruturas','Notas sobre as estruturas','relações de corte, sentido de movimento, dobras').replace('class="f"','class="f" style="margin-top:12px"'),ats.length)+
+(ats.length?'<div class="atl">'+ats.map((a,i)=>'<button class="atr" data-at="'+i+'"><span class="lcdc">'+esc(atStr(a))+'</span><span class="s">'+esc(tipoNome(a.tipo))+(a.obs?' · '+esc(a.obs):'')+'</span></button>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Nenhuma medida ainda.</p>')+'<div class="acts"><button class="btn p" data-act="atadd">+ Medida</button><button class="btn" data-act="compass">Bússola</button></div>'+tta(p,'estruturas','Notas sobre as estruturas','relações de corte, sentido de movimento, dobras').replace('class="f"','class="f" style="margin-top:12px"'),ats.length)+
 sec('Fotos da caderneta',gal(cad,'caderneta'),cad.length)+
 sec('Fotos do afloramento','<p class="note" style="margin:-4px 0 10px">Numeração sequencial. Abra a foto para anotar a direção da visada (ex.: N30E).</p>'+gal(loc,'local')+'<div style="margin-top:12px">'+tin(p,'amostras','Amostras (se coletar)','ex.: TC1-01A')+'</div>',loc.length)+
-sec('Notas de voz',(aus.length?'<div class="atl">'+aus.map((a,i)=>'<div class="aur"><audio controls preload="metadata" data-au="'+esc(a.id)+'"></audio><span class="s">'+(i+1)+' · '+new Date(a.created).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(a.dur?' · '+fmtDur(a.dur):'')+'</span><button class="more" data-delau="'+esc(a.id)+'" aria-label="Apagar áudio">×</button></div>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Grave o que está vendo quando estiver com a mão ocupada.</p>')+
+sec('Notas de voz',(aus.length?'<div class="atl">'+aus.map((a,i)=>'<div class="aur"><audio controls preload="metadata" data-au="'+esc(a.id)+'"></audio><span class="s">'+(i+1)+' · '+new Date(a.created).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(a.dur?' · '+fmtDur(a.dur):'')+'</span><button class="more" data-dlau="'+esc(a.id)+'" aria-label="Baixar áudio">↓</button><button class="more" data-delau="'+esc(a.id)+'" aria-label="Apagar áudio">×</button></div>').join('')+'</div>':'<p class="note" style="margin:0 0 10px">Grave o que está vendo quando estiver com a mão ocupada.</p>')+
 '<div class="acts"><button class="btn p" data-act="rec">'+(rec?'Parar':'Gravar nota de voz')+'</button><button class="btn" data-act="aud">Anexar áudio</button></div><button class="btn w" style="margin-top:8px" data-act="dit">'+(dict?'Parar ditado':'Ditar e transcrever para o texto')+'</button><p class="note" id="ditn">O que você falar vira texto em <b>Observações</b>.</p>',aus.length)+
-sec('Interpretação','<p class="note" style="margin:-4px 0 10px">Separada da descrição.</p>'+tin(p,'rocha','Nome da rocha','ex.: itabirito, filito, quartzito')+tin(p,'unidade','Unidade litoestratigráfica provável','ex.: Grupo Itabira, Formação Cauê')+tta(p,'contexto','Contexto deformacional','')+tta(p,'interp','Outras interpretações',''))+
+sec('Interpretação','<p class="note" style="margin:-4px 0 10px">Separada da descrição.</p>'+tin(p,'rocha','Nome da rocha','ex.: itabirito, filito, quartzito')+(p.unidade?tin(p,'unidade','Unidade (anotação antiga)',''):'')+'<p class="fh" style="margin:4px 0 8px">Unidade litoestratigráfica</p>'+unitsBlock(p)+tta(p,'contexto','Contexto deformacional','')+tta(p,'interp','Outras interpretações',''))+
 sec('Observações',tta(p,'obs','Observações gerais','')+'<p class="note">Tudo salva sozinho enquanto você digita.</p>')+
 '<div class="acts"><button class="btn" data-act="copy">Copiar texto para o relatório</button><button class="btn" data-act="doc">Documento deste ponto</button><button class="btn d" data-act="delp">Apagar ponto</button></div>'+
 '<button class="btn a fab" data-act="nextp">+ Novo ponto</button>';
@@ -338,22 +347,28 @@ const E=k0*Nn*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep)*A**5/120)+5e5;
 let No=k0*(M+Nn*tn*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep)*A**6/720));if(lat<0)No+=1e7;
 const band='CDEFGHJKLMNPQRSTUVWX'[Math.max(0,Math.min(19,Math.floor((lat+80)/8)))];return{zona:zone+band,e:Math.round(E),n:Math.round(No)}}
 
-function coordSheet(p){const BANDS='CDEFGHJKLMNPQRSTUVWX'.split('');const zm=(p.zona||'').match(/^(\d{1,2})\s*([A-Za-z]?)/);
+const dms=(v,h)=>{const a=Math.abs(v);let d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;if(s>=59.95){s=0;m++}if(m>=60){m=0;d++}return d+'°'+pad(m)+"'"+(s<10?'0':'')+s.toFixed(1)+'"'+' '+(v<0?h[1]:h[0])};
+const parseDeg=t=>{t=String(t||'').trim().toUpperCase().replace(/,/g,'.');if(!t)return'';const neg=/^-|[SWO]$/.test(t)||/^[SWO]/.test(t),ns=t.match(/\d+(\.\d+)?/g);if(!ns)return NaN;const v=+ns[0]+(+(ns[1]||0))/60+(+(ns[2]||0))/3600;return neg?-v:v};
+function coordSheet(p){const ll0=llOf(p);const BANDS='CDEFGHJKLMNPQRSTUVWX'.split('');const zm=(p.zona||'').match(/^(\d{1,2})\s*([A-Za-z]?)/);
 const o=sheet('<h3>Coordenadas do '+esc(p.name)+'</h3><div class="gps" id="gps">Toque em <b>Usar GPS</b> para preencher sozinho, ou digite os valores do seu GPS de mão.</div>'+
 '<div class="acts" style="margin-bottom:14px"><button type="button" class="btn p" id="gb">Usar GPS do celular</button></div><form>'+
 '<div class="row3 f"><div><label for="cz">Zona UTM</label><input id="cz" inputmode="numeric" placeholder="23" value="'+esc(zm?zm[1]:'')+'"></div><div><label for="cb">Faixa</label><select id="cb"><option value="">—</option>'+BANDS.map(b=>'<option'+(zm&&zm[2].toUpperCase()===b?' selected':'')+'>'+b+'</option>').join('')+'</select></div></div>'+
-'<div class="row f"><div><label for="ce">Easting (E, m)</label><input id="ce" inputmode="decimal" placeholder="612345" value="'+esc(p.e??'')+'"></div><div><label for="cn">Northing (N, m)</label><input id="cn" inputmode="decimal" placeholder="7812345" value="'+esc(p.n??'')+'"></div></div><div id="cw"></div>'+
+'<div class="row f"><div><label for="ce">Easting (E, m)</label><input id="ce" inputmode="decimal" placeholder="612345" value="'+esc(p.e??'')+'"></div><div><label for="cn">Northing (N, m)</label><input id="cn" inputmode="decimal" placeholder="7812345" value="'+esc(p.n??'')+'"></div></div>'+
+'<div class="row f"><div><label for="clat">Latitude</label><input id="clat" inputmode="text" placeholder="-20.396037" value="'+(ll0?ll0.lat.toFixed(6):'')+'"></div><div><label for="clon">Longitude</label><input id="clon" inputmode="text" placeholder="-43.505997" value="'+(ll0?ll0.lon.toFixed(6):'')+'"></div></div><p class="note" style="margin:-4px 0 10px">Aceita graus decimais (-20.3960) ou graus, minutos e segundos (20°23\'45" S). Mudar a latitude/longitude recalcula o UTM, e vice-versa.</p><div id="cw"></div>'+
 '<div class="row f"><div><label for="ca">Altitude (m)</label><input id="ca" inputmode="decimal" placeholder="845" value="'+esc(p.alt??'')+'"></div><div><label for="cd">Datum</label><select id="cd">'+['SIRGAS 2000','WGS 84','SAD 69','Córrego Alegre'].map(d=>'<option'+((p.datum||'SIRGAS 2000')===d?' selected':'')+'>'+d+'</option>').join('')+'</select></div></div>'+
 '<div class="acts"><button type="button" class="btn" data-x>Cancelar</button>'+(p.e?'<button type="button" class="btn d" data-clr>Limpar</button>':'')+'<button class="btn p">Salvar</button></div></form>');
 let best=null,watch=null,gpsExtra={};const stop=()=>{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('#gb').textContent='Usar GPS do celular'};
 const close=o.close;o.close=()=>{stop();close()};o.querySelector('[data-x]').onclick=o.close;
 const g=$('#gps'),num=v=>v===''?'':Number(String(v).replace(/\s/g,'').replace(',','.'));
 const check=()=>{const e=num($('#ce').value),n=num($('#cn').value);let w='';if(e!==''&&(isNaN(e)||e<1e5||e>9e5))w='Easting costuma ficar entre 100 000 e 900 000.';else if(n!==''&&(isNaN(n)||n<0||n>1e7))w='Northing deve ficar entre 0 e 10 000 000.';$('#cw').innerHTML=w?'<p class="warnc">'+w+'</p>':''};
-o.querySelector('form').addEventListener('input',check);
+o.querySelector('form').addEventListener('input',e=>{const id=e.target.id;
+if(id==='clat'||id==='clon'){const la=parseDeg($('#clat').value),lo=parseDeg($('#clon').value);if(la!==''&&lo!==''&&!isNaN(la)&&!isNaN(lo)&&Math.abs(la)<=84&&Math.abs(lo)<=180){const u=utmFromLatLon(la,lo);$('#cz').value=u.zona.slice(0,-1);$('#cb').value=u.zona.slice(-1);$('#ce').value=u.e;$('#cn').value=u.n;gpsExtra={}}}
+else if(['cz','cb','ce','cn'].includes(id)){const z=$('#cz').value.trim(),ll=latLonFromUTM(z+($('#cb').value||'K'),num($('#ce').value),num($('#cn').value));if(ll&&isFinite(ll.lat)){$('#clat').value=ll.lat.toFixed(6);$('#clon').value=ll.lon.toFixed(6)}}
+check()});
 $('#gb').onclick=()=>{if(watch!=null){stop();return}if(!navigator.geolocation){g.textContent='Este navegador não dá acesso ao GPS. Digite as coordenadas.';return}
 g.innerHTML='Procurando sinal de GPS… fique parado com o céu aberto.';$('#gb').textContent='Parar GPS';
 try{watch=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;if(!best||c.accuracy<=best.accuracy)best={latitude:c.latitude,longitude:c.longitude,accuracy:c.accuracy,altitude:c.altitude};
-const u=utmFromLatLon(best.latitude,best.longitude),[zn,bd]=[u.zona.slice(0,-1),u.zona.slice(-1)];$('#cz').value=zn;$('#cb').value=bd;$('#ce').value=u.e;$('#cn').value=u.n;
+const u=utmFromLatLon(best.latitude,best.longitude),[zn,bd]=[u.zona.slice(0,-1),u.zona.slice(-1)];$('#cz').value=zn;$('#cb').value=bd;$('#ce').value=u.e;$('#cn').value=u.n;$('#clat').value=best.latitude.toFixed(6);$('#clon').value=best.longitude.toFixed(6);
 if(best.altitude!=null)$('#ca').value=Math.round(best.altitude);gpsExtra={lat:best.latitude,lon:best.longitude,acc:Math.round(best.accuracy)};check();
 g.innerHTML='Melhor leitura: <b>±'+Math.round(best.accuracy)+' m</b>'+(best.altitude==null?' · o celular não informou altitude, digite-a':'')+'. Espere a precisão baixar e toque em <b>Salvar</b>.'},
 err=>{stop();g.textContent=err.code===1?'O acesso à localização foi negado. Libere em Ajustes › Privacidade › Localização, ou digite os valores.':'Não deu para ler o GPS ('+err.message+'). Digite os valores.'},{enableHighAccuracy:true,maximumAge:0,timeout:60000})}catch(e){stop();g.textContent='GPS indisponível aqui. Digite os valores.'}};
@@ -361,6 +376,7 @@ const clr=o.querySelector('[data-clr]');if(clr)clr.onclick=async()=>{['zona','e'
 o.querySelector('form').onsubmit=async e=>{e.preventDefault();const z=$('#cz').value.trim();p.zona=z?z+($('#cb').value||''):'';p.e=num($('#ce').value);p.n=num($('#cn').value);p.alt=num($('#ca').value);p.datum=$('#cd').value;
 const src=gpsExtra.lat!==undefined?gpsExtra:(p.lat!==undefined?{lat:p.lat,lon:p.lon,acc:p.acc}:null);delete p.lat;delete p.lon;delete p.acc;
 if(src){const u=utmFromLatLon(src.lat,src.lon);if(u.e===p.e&&u.n===p.n)Object.assign(p,src)}
+if(p.lat===undefined){const la=parseDeg($('#clat').value),lo=parseDeg($('#clon').value);if(la!==''&&lo!==''&&!isNaN(la)&&!isNaN(lo)){const u=utmFromLatLon(la,lo);if(u.e===p.e&&u.n===p.n){p.lat=+la.toFixed(7);p.lon=+lo.toFixed(7)}}}
 await saveNode(p);o.close();render();toast('Coordenadas salvas')}}
 
 /* ---------- fotos ---------- */
@@ -375,10 +391,10 @@ if(keep)full={buf:await file.arrayBuffer(),w:keep.w||0,h:keep.h||0};else try{ful
 const m=Object.assign({id,ponto,kind,created:Date.now(),legenda:''},keep||{},{w:full.w,h:full.h,size:full.buf.byteLength});
 await tx(['fotos','thumbs','blobs'],'readwrite',t=>{t.objectStore('fotos').put(m);t.objectStore('thumbs').put({id,data:th.buf});t.objectStore('blobs').put({id,data:full.buf})});F[id]=m;if(!keep)touch();return m}
 async function viewFoto(id){const f=F[id],b=await getOne('blobs',id);if(!b)return;const u=URL.createObjectURL(new Blob([b.data],{type:'image/jpeg'}));const list=fotosOf(f.ponto).filter(x=>x.kind===f.kind),i=list.indexOf(f);
-const o=sheet('<img src="'+u+'" alt="Foto '+(i+1)+'"><div class="vrow"><input id="vs" placeholder="Visada (ex.: N30E)" value="'+esc(f.visada||'')+'"><input id="lg" placeholder="Legenda (ex.: contato entre unidades)" value="'+esc(f.legenda||'')+'"></div><div class="acts"><button class="btn" data-pv'+(i>0?'':' disabled')+'>‹ Anterior</button><button class="btn" data-nx'+(i<list.length-1?'':' disabled')+'>Próxima ›</button><button class="btn" data-dw>Desenhar</button><button class="btn" data-sv>Salvar foto</button><button class="btn" data-dl style="color:#ff8a80">Apagar</button><button class="btn" data-c>Fechar</button></div>','viewer');
+const o=sheet('<img src="'+u+'" alt="Foto '+(i+1)+'"><div class="vrow"><span class="vsw"><input id="vs" placeholder="Visada (ex.: N30E)" value="'+esc(f.visada||'')+'"><button class="btn" id="vsb" aria-label="Medir visada com a bússola">◎</button></span><input id="lg" placeholder="Legenda (ex.: contato entre unidades)" value="'+esc(f.legenda||'')+'"></div><div class="acts"><button class="btn" data-pv'+(i>0?'':' disabled')+'>‹ Anterior</button><button class="btn" data-nx'+(i<list.length-1?'':' disabled')+'>Próxima ›</button><button class="btn" data-dw>Desenhar</button><button class="btn" data-sv>Salvar foto</button><button class="btn" data-dl style="color:#ff8a80">Apagar</button><button class="btn" data-c>Fechar</button></div>','viewer');
 const close=o.close;o.close=async()=>{const v=$('#lg').value,vs=$('#vs').value.trim();if(v!==(f.legenda||'')||vs!==(f.visada||'')){f.legenda=v;f.visada=vs;await tx(['fotos'],'readwrite',t=>t.objectStore('fotos').put(f));touch()}URL.revokeObjectURL(u);close()};
 o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-pv]').onclick=async()=>{await o.close();viewFoto(list[i-1].id)};o.querySelector('[data-nx]').onclick=async()=>{await o.close();viewFoto(list[i+1].id)};
-o.querySelector('[data-dw]').onclick=async()=>{await o.close();annotate(f,b.data)};
+o.querySelector('#vsb').onclick=()=>compassSheet(az=>{$('#vs').value=quad(az)});o.querySelector('[data-dw]').onclick=async()=>{await o.close();annotate(f,b.data)};
 o.querySelector('[data-sv]').onclick=()=>saveFile(new Blob([b.data],{type:'image/jpeg'}),safe(N[f.ponto]?.name||'foto')+'-'+f.kind+'-'+(i+1)+'.jpg');
 o.querySelector('[data-dl]').onclick=async()=>{if(!await confirmBox('Apagar esta foto?','A foto sai do ponto '+esc(N[f.ponto]?.name||'')+'. Não dá para desfazer.'))return;
 await tx(['fotos','thumbs','blobs'],'readwrite',t=>['fotos','thumbs','blobs'].forEach(s=>t.objectStore(s).delete(id)));delete F[id];touch();URL.revokeObjectURL(u);close();render()}}
@@ -397,7 +413,7 @@ if((p.atitudes||[]).length)t+='Medidas estruturais ('+(isRHR(p)?'RHR, direção/
 if(v('estruturas'))t+='Notas estruturais: '+p.estruturas+'\n';
 ['caderneta','local'].forEach(k=>fs.filter(f=>f.kind===k).forEach((f,i)=>{if(f.legenda||f.visada)t+='Foto '+(k==='local'?'':'caderneta ')+pad(i+1)+(f.visada?' – visada para '+f.visada:'')+(f.legenda?': '+f.legenda:'')+'\n'}));
 if(v('amostras'))t+='Amostras: '+p.amostras+'\n';
-const it=[v('rocha')&&'rocha: '+p.rocha,v('unidade')&&'unidade: '+p.unidade,v('contexto')&&'contexto deformacional: '+p.contexto,v('interp')&&p.interp].filter(Boolean);if(it.length)t+='Interpretação – '+it.join('; ')+'\n';
+const it=[v('rocha')&&'rocha: '+p.rocha,v('unidade')&&'unidade: '+p.unidade,unitStr(p)&&'unidade: '+unitStr(p),v('contexto')&&'contexto deformacional: '+p.contexto,v('interp')&&p.interp].filter(Boolean);if(it.length)t+='Interpretação – '+it.join('; ')+'\n';
 if(v('obs'))t+='Observações: '+p.obs+'\n';return t}
 
 /* ---------- zip (sem compressão, abre em qualquer lugar) ---------- */
@@ -447,7 +463,7 @@ files.unshift({name:'dados.json',data:enc.encode(JSON.stringify(data))},{name:'p
 const zip=makeZip(files),d=new Date(),name='aflora-backup-'+(root?safe(nodeLabel(root))+'-':'')+today()+'-'+pad(d.getHours())+'h'+pad(d.getMinutes())+'.zip';
 $('#pg').style.width='100%';o.querySelector('h3').textContent='Backup pronto';$('#pt').innerHTML=pontos.length+' pontos, '+fmeta.length+' fotos, '+MB(zip.size)+'.<br>No iPhone, escolha <b>Salvar em Arquivos › iCloud Drive</b>.';
 $('#pa').innerHTML='<button class="btn" data-c>Fechar</button><button class="btn p" data-s>Salvar arquivo</button>';o.querySelector('[data-c]').onclick=o.close;
-o.querySelector('[data-s]').onclick=async()=>{if(await saveFile(zip,name)){if(!root){meta.backup=Date.now();await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'backup',v:meta.backup}));updBk()}o.close();render();toast('Backup salvo')}}}
+o.querySelector('[data-s]').onclick=async()=>{if(await saveFile(zip,name)){if(!root){meta.backup=Date.now();await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'backup',v:meta.backup}));updBk()}else if(root.type==='campo'){meta['bk_'+root.id]=Date.now();await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'bk_'+root.id,v:meta['bk_'+root.id]}))}o.close();render();toast('Backup salvo')}}}
 catch(e){console.error(e);$('#pt').textContent='Erro ao montar o backup: '+e.message;$('#pa').innerHTML='<button class="btn" data-c>Fechar</button>';o.querySelector('[data-c]').onclick=o.close}}
 
 async function importZip(file,mode){const o=sheet('<h3>Restaurando…</h3><div class="prog"><i id="pg"></i></div><p class="note" id="pt">Lendo o arquivo.</p><div class="acts" id="pa"></div>');
@@ -456,7 +472,7 @@ if(mode==='replace'){await tx(['nodes','fotos','thumbs','blobs'],'readwrite',t=>
 await tx(['nodes'],'readwrite',t=>data.nodes.forEach(n=>{t.objectStore('nodes').put(n);N[n.id]=n}));let i=0,bad=0;
 for(const f of data.fotos){i++;$('#pt').textContent='Foto '+i+' de '+data.fotos.length;$('#pg').style.width=Math.round(i/Math.max(1,data.fotos.length)*100)+'%';
 try{const b=await z.get(f.path);if(!b){bad++;continue}const m=Object.assign({},f);delete m.path;if(f.kind==='audio')await addAudio(f.ponto,b,m);else await addFoto(f.ponto,f.kind,b,m)}catch(e){bad++}}
-await touch();o.querySelector('h3').textContent='Backup restaurado';$('#pt').textContent=data.nodes.filter(n=>n.type==='ponto').length+' pontos e '+(data.fotos.length-bad)+' fotos restaurados'+(bad?' ('+bad+' fotos faltando no arquivo)':'')+'.';
+await touch();const now=Date.now();for(const c of data.nodes.filter(n=>n.type==='campo')){meta['bk_'+c.id]=now;await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'bk_'+c.id,v:now}))}o.querySelector('h3').textContent='Backup restaurado';$('#pt').textContent=data.nodes.filter(n=>n.type==='ponto').length+' pontos e '+(data.fotos.length-bad)+' fotos restaurados'+(bad?' ('+bad+' fotos faltando no arquivo)':'')+'.';
 $('#pa').innerHTML='<button class="btn p" data-c>Ok</button>';o.querySelector('[data-c]').onclick=()=>{o.close();go('root')}}
 catch(e){console.error(e);$('#pt').textContent='Não deu para restaurar: '+e.message;$('#pa').innerHTML='<button class="btn" data-c>Fechar</button>';o.querySelector('[data-c]').onclick=o.close}}
 
@@ -465,9 +481,9 @@ try{const e=await navigator.storage?.estimate?.();if(e&&e.quota)est=' Espaço us
 const o=sheet('<h3>Backup</h3><div class="stat"><div><b>'+ps+'</b>pontos</div><div><b>'+fs.length+'</b>fotos</div><div><b>'+esc(MB(sz))+'</b>em fotos</div></div>'+
 '<p>Os dados ficam guardados <b>neste aparelho</b> e funcionam sem internet. Para não perder nada, salve um backup: ele vira um arquivo <b>.zip</b> com as fotos separadas em pastas (matéria › campo › dia › ponto), uma planilha <b>pontos.csv</b> e um <b>pontos.txt</b> para o relatório.</p>'+
 '<p class="note">'+(meta.backup?'Último backup: '+new Date(meta.backup).toLocaleString('pt-BR')+'.':'Nenhum backup salvo ainda.')+esc(est)+'</p>'+
-'<div class="list" style="margin-top:14px"><button class="btn p w" data-ex>Salvar backup de tudo (.zip)</button><button class="btn w" data-im>Restaurar de um backup…</button><button class="btn w" data-doc>Relatório de tudo (.docx / PDF)</button><button class="btn w" data-kml>Todos os pontos no Google Earth (.kml)</button><button class="btn w" data-inst>Instalar no iPhone / guardar os dados</button><button class="btn w" data-c>Fechar</button></div>'+
+'<div class="list" style="margin-top:14px"><button class="btn p w" data-ex>Salvar backup de tudo (.zip)</button><button class="btn w" data-sc>Atalhos do iPhone (salvar e enviar)</button><button class="btn w" data-pc>Guardar no computador (por semestre)</button><button class="btn w" data-fr>Liberar espaço: apagar campos do celular</button><button class="btn w" data-im>Restaurar de um backup…</button><button class="btn w" data-doc>Relatório de tudo (.docx / PDF)</button><button class="btn w" data-kml>Todos os pontos no Google Earth (.kml)</button><button class="btn w" data-inst>Instalar no iPhone / guardar os dados</button><button class="btn w" data-c>Fechar</button></div>'+
 '<p class="note" style="margin-top:14px">No iPhone: em <b>Salvar arquivo</b>, escolha <b>Salvar em Arquivos</b> e a pasta do <b>iCloud Drive</b>. Para restaurar em outro aparelho, toque em <b>Restaurar</b> e escolha o .zip no iCloud Drive.</p>');
-o.querySelector('[data-inst]').onclick=()=>{o.close();installSheet()};o.querySelector('[data-doc]').onclick=()=>{o.close();docSheet('root')};o.querySelector('[data-kml]').onclick=()=>{o.close();exportKML('root')};o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-ex]').onclick=()=>{o.close();exportZip('root')};
+o.querySelector('[data-inst]').onclick=()=>{o.close();installSheet()};o.querySelector('[data-sc]').onclick=()=>{o.close();shortcutSheet()};o.querySelector('[data-pc]').onclick=()=>{o.close();pcSheet()};o.querySelector('[data-fr]').onclick=()=>{o.close();freeSheet()};o.querySelector('[data-doc]').onclick=()=>{o.close();docSheet('root')};o.querySelector('[data-kml]').onclick=()=>{o.close();exportKML('root')};o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-ex]').onclick=()=>{o.close();exportZip('root')};
 o.querySelector('[data-im]').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.zip,application/zip';i.onchange=()=>{const f=i.files[0];if(!f)return;o.close();
 const c=sheet('<h3>Como restaurar?</h3><p><b>Juntar</b> mantém o que já está no aparelho e acrescenta (ou atualiza) o que vem do backup. <b>Substituir</b> apaga tudo daqui e deixa igual ao backup.</p><div class="list"><button class="btn p w" data-m>Juntar com o que já tenho</button><button class="btn d w" data-r>Substituir tudo</button><button class="btn w" data-c>Cancelar</button></div>');
 c.querySelector('[data-c]').onclick=c.close;c.querySelector('[data-m]').onclick=()=>{c.close();importZip(f,'merge')};c.querySelector('[data-r]').onclick=()=>{c.close();importZip(f,'replace')}};i.click()}}
@@ -493,6 +509,11 @@ if(blob.size){await addAudio(pid,blob,null).then(m=>{m.dur=(Date.now()-t0)/1000;
 rec=mr;mr.start(1000)}
 function pickAudio(){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.multiple=true;
 i.onchange=async()=>{for(const f of i.files)await addAudio(N[cur].id,f,null);render();toast('Áudio anexado')};i.click()}
+async function dlAudio(id){const a=F[id],b=await getOne('blobs',id);if(!a||!b){toast('Áudio não encontrado');return}const p=N[a.ponto],i=audiosOf(a.ponto).findIndex(x=>x.id===id)+1;
+const nm=((p&&p.name)||'ponto').replace(/[\\/:*?"<>|]+/g,'-')+'-voz-'+pad(i)+'.'+audExt(a.mime),blob=new Blob([b.data],{type:a.mime||'audio/mp4'});
+if(DL){try{await DL.save({filename:nm,data:blob});toast('Áudio salvo');return}catch(e){if(e&&e.code==='declined')return}
+if(await saveFile(makeZip([{name:nm,data:new Uint8Array(await blob.arrayBuffer())}]),nm.replace(/\.\w+$/,'')+'.zip'))toast('Áudio salvo (em .zip)');return}
+if(await saveFile(blob,nm))toast('Áudio pronto')}
 async function delAudio(id){if(!await confirmBox('Apagar esta nota de voz?','Não dá para desfazer.'))return;
 await tx(['fotos','blobs'],'readwrite',t=>['fotos','blobs'].forEach(s=>t.objectStore(s).delete(id)));delete F[id];touch();render()}
 
@@ -586,6 +607,8 @@ const ro=new ResizeObserver(draw);ro.observe(s);const close=o.close;o.close=()=>
 s.addEventListener('click',e=>{const t=e.target.closest('[data-goto]');if(t){o.close();go(t.dataset.goto)}})}
 
 /* ---------- desenho sobre a foto ---------- */
+const noPinch=e=>{if(document.querySelector('.viewer'))e.preventDefault()};['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,noPinch,{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&document.querySelector('.viewer'))e.preventDefault()},{passive:false});
 async function annotate(f,blobData){const img=await createImageBitmap(new Blob([blobData],{type:'image/jpeg'}));const IW=img.width,IH=img.height,lw=Math.max(3,Math.round(Math.max(IW,IH)/160));
 const COLS=['#ff3b30','#ffd60a','#ffffff','#0a84ff','#111111'];let col=COLS[0],tool='seta',ops=[],curOp=null;
 const o=sheet('<div class="drawbar"><button class="btn" data-t="seta">Seta</button><button class="btn" data-t="livre">Contorno</button><button class="btn" data-t="linha">Linha</button><button class="btn" data-t="texto">Texto</button>'+COLS.map(c=>'<button class="cdot" data-col="'+c+'" style="background:'+c+'" aria-label="Cor"></button>').join('')+'</div><div class="cwrap"><canvas id="cv"></canvas></div><div class="acts"><button class="btn" data-u>Desfazer</button><button class="btn" data-c>Cancelar</button><button class="btn p" data-s>'+(f.blank?'Salvar croqui':'Salvar cópia')+'</button></div>','viewer');
@@ -669,7 +692,7 @@ const SEL=['Muito bem selecionado','Bem selecionado','Moderadamente selecionado'
 const patOf=f=>{const l=norm(f.lit||'');if(f.gran==='cb'||/calc|dolom|marga/.test(l))return'pb';if(f.gran==='co'||/carv|linhit/.test(l))return'pc';if(/folhel|argil|silt|lamit|pelit/.test(l)||f.gran==='ar'||f.gran==='si')return'pf';if(/gr|sx|ca|mt/.test(f.gran)||/conglom|brecha|diamict/.test(l))return'pg';if(/^a/.test(f.gran)||/aren/.test(l))return'pa';return'';};
 const pcMean=s=>{const v=String(s||'').split(/[^\d.]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x)&&x<=360);if(!v.length)return null;const x=v.reduce((a,b)=>a+Math.sin(b*R),0),y=v.reduce((a,b)=>a+Math.cos(b*R),0);return{az:(Math.atan2(x,y)/R+360)%360,n:v.length}};
 function colSVG(fs,W){if(!fs.length)return'';const known=fs.every(f=>+f.esp>0),tot=known?fs.reduce((s,f)=>s+(+f.esp),0):fs.length;const H=Math.max(200,Math.min(560,fs.length*44,known?tot*80+40:999));
-const top=14,bot=26,left=44,cw=Math.min(130,W*.36),lx=left+cw+10,k=(H-top-bot)/tot,hasAmb=fs.some(f=>f.amb);
+const BK=[['grp','Gr'],['fm','Fm'],['mb','Mb']].filter(([k])=>fs.some(f=>f[k])),bw=17,top=14,bot=26,left=44+BK.length*bw,cw=Math.min(130,W*.36-BK.length*6),lx=left+cw+10,k=(H-top-bot)/tot,hasAmb=fs.some(f=>f.amb);
 const defs='<defs><pattern id="pb" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#cfe0ec"/><path d="M0 .5H16M0 4.5H16M4 .5V4.5M12 4.5V8.5" stroke="#3b5566" stroke-width=".8"/></pattern><pattern id="pa" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f1df8f"/><circle cx="1.5" cy="1.5" r=".8" fill="#5a4a10"/><circle cx="4.5" cy="4.5" r=".8" fill="#5a4a10"/></pattern><pattern id="pf" width="14" height="5" patternUnits="userSpaceOnUse"><rect width="14" height="5" fill="#b7c2ad"/><path d="M1 2.5H7" stroke="#2f3b28" stroke-width=".9"/></pattern><pattern id="pg" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e2b27a"/><circle cx="3" cy="3" r="2.2" fill="none" stroke="#5a3a20" stroke-width=".8"/><circle cx="9" cy="9" r="2.6" fill="none" stroke="#5a3a20" stroke-width=".8"/></pattern><pattern id="pc" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#333"/></pattern></defs>';
 let y=H-bot,g='',labs=[];
 fs.forEach((f,i)=>{const h=Math.max(3,(known?+f.esp:1)*k),G=granOf(f.gran),w=cw*G[2],pt=patOf(f);y-=h;
@@ -683,6 +706,11 @@ if(Math.abs(ly-yy)>2)g+='<path d="M'+(left+w+2)+' '+yy+'L'+(lx-3)+' '+(ly-4)+'" 
 g+='<text x="'+lx+'" y="'+ly+'" class="cl"><tspan font-weight="700">'+esc(f.cod||'?')+'</tspan>'+(f.fot?' <tspan fill="#c0392b">▲'+esc(f.fot.slice(0,12))+'</tspan>':'')+'</text>';
 if(pc){const ax=lx+(W>330?100:84),ay=ly-4,dx=Math.sin(pc.az*R)*8,dy=-Math.cos(pc.az*R)*8;g+='<g stroke="#1d55c4" stroke-width="1.8"><line x1="'+(ax-dx)+'" y1="'+(ay-dy)+'" x2="'+(ax+dx)+'" y2="'+(ay+dy)+'"/><circle cx="'+(ax+dx)+'" cy="'+(ay+dy)+'" r="2" fill="#1d55c4"/></g>'}
 if(f.amb)g+='<text x="'+(W-4)+'" y="'+ly+'" text-anchor="end" class="cl" font-style="italic" fill="#555">['+esc(f.amb.length>16?f.amb.slice(0,15)+'…':f.amb)+']</text>'});
+{const ys=[];let yy=H-bot;fs.forEach(f=>{const h=Math.max(3,(known?+f.esp:1)*k);ys.push([yy-h,yy]);yy-=h});
+BK.forEach(([key,abbr],bi)=>{const x=4+bi*bw;let i=0;while(i<fs.length){let j=i;while(j+1<fs.length&&(fs[j+1][key]||'')===(fs[i][key]||''))j++;const v=fs[i][key]||'',y0=ys[j][0],y1=ys[i][1],hh=y1-y0;
+g+='<rect x="'+x+'" y="'+y0+'" width="'+(bw-2)+'" height="'+hh+'" fill="'+(v?(bi%2?'#e6eef8':'#f4f1e8'):'none')+'" stroke="#666" stroke-width=".8"/>';
+if(v){const mx=Math.max(1,Math.floor((hh-4)/6.5)),t=v.length>mx?v.slice(0,Math.max(1,mx-1))+'…':v;g+='<text transform="translate('+(x+bw/2+3)+' '+(y0+hh/2)+') rotate(-90)" text-anchor="middle" class="cl" style="font-size:10px">'+esc(t)+'</text>'}i=j+1}
+g+='<text x="'+(x+bw/2-1)+'" y="'+(H-6)+'" text-anchor="middle" class="cl" style="font-size:9px">'+abbr+'</text>'})}
 if(known){const steps=[.1,.2,.25,.5,1,2,5,10,20,50,100],st=steps.find(s=>s*k>=26)||200;for(let v=0;v<=tot+1e-9;v+=st){const yy=H-bot-v*k;g+='<line x1="'+(left-5)+'" y1="'+yy+'" x2="'+left+'" y2="'+yy+'" stroke="var(--ink)"/><text x="'+(left-8)+'" y="'+(yy+4)+'" text-anchor="end" class="cl">'+String(Math.round(v*100)/100).replace('.',',')+'</text>'}
 g+='<text x="4" y="'+(top-2)+'" class="cl" style="font-size:10px">m</text>'}
 g+='<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(H-bot)+'" stroke="var(--ink)" stroke-width="1.5"/>';
@@ -711,6 +739,7 @@ inp('fc5','Estruturas sedimentares',f.estr,'estratificação cruzada, marcas ond
 inp('fcp','Paleocorrentes (azimutes)',f.paleo,'ex.: 210, 195, 220',' inputmode="decimal"')+inp('fct','Amostras e fotos nesta camada',f.fot,'ex.: A1, F03')+
 '<div class="f">'+lab('fc8','Observações')+'<textarea id="fc8">'+esc(f.obs||'')+'</textarea></div>'+
 '<h4 class="fh">Interpretação (separada)</h4>'+inp('fcm','Ambiente deposicional / processo',f.amb,'ex.: barra em pontal, canal fluvial')+
+'<div class="row3b">'+inp('fug','Grupo',f.grp,'',' list="dl_u_grp"')+inp('fuf','Formação',f.fm,'',' list="dl_u_fm"')+inp('fum','Membro',f.mb,'',' list="dl_u_mb"')+'</div>'+unitDatalists()+
 '<div class="acts"><button type="button" class="btn" data-x>Cancelar</button>'+(idx!=null?'<button type="button" class="btn d" data-del>Apagar</button>':'')+'<button class="btn p">Salvar</button></div></form>');
 const q=s=>o.querySelector(s),nm=v=>Number(String(v).replace(',','.'));q('[data-x]').onclick=o.close;setTimeout(()=>q('#fc1').focus(),50);
 let er=null;const calc=()=>{const w=nm(q('#er_w').value),d=nm(q('#er_d').value),s=nm(q('#er_s').value||0),contra=q('#er_m').value!=='A favor do mergulho';
@@ -718,9 +747,10 @@ if(!(w>0)||isNaN(d)){q('#er_r').textContent='Preencha distância e mergulho.';er
 q('#ercalc').onclick=()=>{q('#erbox').hidden=!q('#erbox').hidden};q('#erbox').addEventListener('input',calc);q('#erbox').addEventListener('change',calc);q('#er_ok').onclick=()=>{calc();if(er!=null){q('#fc3').value=String(er).replace('.',',');q('#erbox').hidden=true}};
 const del=q('[data-del]');if(del)del.onclick=async()=>{p.facies.splice(idx,1);await saveNode(p);o.close();render()};
 q('form').onsubmit=async e=>{e.preventDefault();const esp=q('#fc3').value.trim().replace(',','.'),g=id=>q(id).value.trim();
-const v={cod:g('#fc1'),lit:g('#fc2'),esp:esp===''?'':Number(esp),gran:q('#fc4').value,contato:q('#fc6').value,sel:q('#fcs').value,arr:q('#fca').value,cor:g('#fc7'),cor_alt:g('#fcc'),estr:g('#fc5'),fos:g('#fcf'),paleo:g('#fcp'),fot:g('#fct'),obs:g('#fc8'),amb:g('#fcm')};
+const v={cod:g('#fc1'),lit:g('#fc2'),esp:esp===''?'':Number(esp),gran:q('#fc4').value,contato:q('#fc6').value,sel:q('#fcs').value,arr:q('#fca').value,cor:g('#fc7'),cor_alt:g('#fcc'),estr:g('#fc5'),fos:g('#fcf'),paleo:g('#fcp'),fot:g('#fct'),obs:g('#fc8'),amb:g('#fcm'),grp:g('#fug'),fm:g('#fuf'),mb:g('#fum')};
+if(idx==null){const pv=(p.facies||[]).slice(-1)[0];if(pv){if(!v.grp)v.grp=pv.grp||'';if(!v.fm)v.fm=pv.fm||'';if(!v.mb)v.mb=pv.mb||''}}
 p.facies=p.facies||[];if(idx!=null)p.facies[idx]=v;else p.facies.push(v);await saveNode(p);o.close();render()}}
-const fcLong=f=>[fcStr(f),f.sel,f.arr,f.cor&&'cor fresca '+f.cor,f.cor_alt&&'alterada '+f.cor_alt,f.estr,f.fos&&'fósseis: '+f.fos,f.paleo&&'paleocorrentes '+f.paleo+(pcMean(f.paleo)?' (média '+P3(pcMean(f.paleo).az)+')':''),f.fot&&'amostras/fotos '+f.fot,'contato basal '+(f.contato||'—').toLowerCase(),f.obs].filter(Boolean).join('; ')+(f.amb?' ['+f.amb+']':'');
+const fcLong=f=>[fcStr(f),f.sel,f.arr,f.cor&&'cor fresca '+f.cor,f.cor_alt&&'alterada '+f.cor_alt,f.estr,f.fos&&'fósseis: '+f.fos,f.paleo&&'paleocorrentes '+f.paleo+(pcMean(f.paleo)?' (média '+P3(pcMean(f.paleo).az)+')':''),f.fot&&'amostras/fotos '+f.fot,[f.grp&&'Gr. '+f.grp,f.fm&&'Fm. '+f.fm,f.mb&&'Mb. '+f.mb].filter(Boolean).join(' › '),'contato basal '+(f.contato||'—').toLowerCase(),f.obs].filter(Boolean).join('; ')+(f.amb?' ['+f.amb+']':'');
 async function fcMove(p,i,d){const j=i+d,a=p.facies;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];await saveNode(p);render()}
 async function toggleEstrat(c){c.estrat=!c.estrat;await saveNode(c);render();toast(c.estrat?'Estratigrafia ligada neste campo':'Estratigrafia desligada neste campo')}
 
@@ -756,7 +786,7 @@ B.push({t:'sec',v:'Identificação e localização'});if(p.e)kv('Coordenadas UTM
 const vg=['tipo','alter','dim_h','dim_e','morf','descricao'];if(vg.some(k=>p[k])){B.push({t:'sec',v:'Visão geral do afloramento'});kv('Tipo',p.tipo);kv('Dimensões',(p.dim_h||p.dim_e)?(p.dim_h||'?')+' m × '+(p.dim_e||'?')+' m (altura × extensão)':'');kv('Grau de alteração',p.alter);kv('Morfologia',p.morf);kv('Observações',p.descricao)}
 if((p.lito||[]).length||p.litologia){B.push({t:'sec',v:'Descrição litológica'});kv('Litologia',p.litologia);(p.lito||[]).forEach(l=>{B.push({t:'p',v:l.nome||'Litotipo',b:true});LITF.slice(1).forEach(([k,lb])=>kv(lb,l[k]))})}
 if((p.facies||[]).length||p.est_unid||p.est_atit){B.push({t:'sec',v:'Estratigrafia – perfil (base → topo)'});kv('Unidade litoestratigráfica esperada',p.est_unid);kv('Atitude geral das camadas',p.est_atit)}
-if((p.facies||[]).length){B.push({t:'table',head:['#','Fácies','Esp. (m)','Granulometria','Litologia / cor','Seleção / arred.','Estruturas / fósseis','Paleocorr.','Contato basal','Amostras / fotos','Interpretação'],rows:p.facies.map((f,i)=>[i+1,f.cod,f.esp,granOf(f.gran)[0],[f.lit,f.cor,f.cor_alt&&'alt.: '+f.cor_alt].filter(Boolean).join('; '),[f.sel,f.arr].filter(Boolean).join('; '),[f.estr,f.fos].filter(Boolean).join('; '),f.paleo,f.contato,f.fot,f.amb?'['+f.amb+']':''])});
+if((p.facies||[]).length){B.push({t:'table',head:['#','Fácies','Esp. (m)','Granulometria','Litologia / cor','Seleção / arred.','Estruturas / fósseis','Paleocorr.','Contato basal','Amostras / fotos','Unidade','Interpretação'],rows:p.facies.map((f,i)=>[i+1,f.cod,f.esp,granOf(f.gran)[0],[f.lit,f.cor,f.cor_alt&&'alt.: '+f.cor_alt].filter(Boolean).join('; '),[f.sel,f.arr].filter(Boolean).join('; '),[f.estr,f.fos].filter(Boolean).join('; '),f.paleo,f.contato,f.fot,[f.grp,f.fm,f.mb].filter(Boolean).join(' › '),f.amb?'['+f.amb+']':''])});
 const png=await svgToPng(colSVG(p.facies,360),360);if(png)B.push({t:'img',...png,cap:'Perfil colunar – '+p.name})}
 const fs=imgsOf(p.id),cro=fs.filter(f=>f.kind==='croqui');
 if(cro.length||p.croq_or||p.croq_esc){B.push({t:'sec',v:'Croqui geológico'});kv('Orientação',p.croq_or);kv('Escala',p.croq_esc);for(const [i,f] of cro.entries()){const b=await getOne('blobs',f.id);if(b){const[w,h]=await imgDims(f,b.data);B.push({t:'img',buf:b.data,w,h,cap:'Croqui '+pad(i+1)+(f.legenda&&f.legenda!=='Croqui'?': '+f.legenda:'')})}}}
@@ -765,7 +795,7 @@ const loc=fs.filter(f=>f.kind==='local'),cad=fs.filter(f=>f.kind==='caderneta');
 if(loc.length||cad.length||p.amostras){B.push({t:'sec',v:'Fotos e amostras'});kv('Amostras',p.amostras);
 for(const [arr,nm] of [[loc,'Foto'],[cad,'Caderneta']])for(const [i,f] of arr.entries()){const cap=nm+' '+pad(i+1)+(f.visada?' – visada para '+f.visada:'')+(f.legenda?': '+f.legenda:'');
 if(withFotos){const b=await getOne('blobs',f.id);if(b){const[w,h]=await imgDims(f,b.data);B.push({t:'img',buf:b.data,w,h,cap})}}else B.push({t:'p',v:cap})}}
-if(['rocha','unidade','contexto','interp'].some(k=>p[k])){B.push({t:'sec',v:'Interpretação'});kv('Nome da rocha',p.rocha);kv('Unidade litoestratigráfica',p.unidade);kv('Contexto deformacional',p.contexto);kv('Outras interpretações',p.interp)}
+if(['rocha','unidade','contexto','interp',...UNITS.map(u=>u[0])].some(k=>p[k])){B.push({t:'sec',v:'Interpretação'});kv('Nome da rocha',p.rocha);kv('Unidade litoestratigráfica',[p.unidade,unitStr(p)].filter(Boolean).join(' · '));kv('Contexto deformacional',p.contexto);kv('Outras interpretações',p.interp)}
 if(p.obs){B.push({t:'sec',v:'Observações'});B.push({t:'p',v:p.obs})}
 prog&&prog(++done/pontos.length)}
 return{B,n:pontos.length,root}}
@@ -797,28 +827,313 @@ else if(b.t==='img'){const u=URL.createObjectURL(new Blob([b.buf],{type:b.png?'i
 let pr=$('#printout');if(!pr){pr=document.createElement('div');pr.id='printout';document.body.appendChild(pr)}pr.innerHTML=h;
 await Promise.all([...pr.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
 const done=()=>{pr.innerHTML='';urls2.forEach(u=>URL.revokeObjectURL(u));window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);try{window.print()}catch(e){done();toast('Não deu para abrir a impressão aqui.')}}
-function docSheet(scope){const root=scope&&scope!=='root'?N[scope]:null,canPrint=!inClaude();
-const o=sheet('<h3>Relatório em documento</h3><p>'+(root?'Pontos de <b>'+esc(nodeLabel(root))+'</b>':'Todos os pontos')+', organizados por campo, dia e ponto, no modelo da caderneta: cabeçalho do dia, identificação, visão geral, litotipos, estratigrafia, croquis, medidas, fotos com legenda e interpretação.</p>'+
+/* ---------- relatório técnico (ABNT) ---------- */
+const REL_TXT=[['apres','1.1 Apresentação','Em branco: o app escreve um rascunho com as datas, a área, a disciplina e o número de pontos.'],
+['obj','1.2 Objetivos','Ex.: descrever os afloramentos, identificar as unidades litoestratigráficas, levantar perfis e interpretar os paleoambientes.'],
+['acesso','1.3 Localização e vias de acesso','Distância percorrida, rodovias, cidades de apoio.'],
+['materiais','1.4.1 Materiais (separe por vírgula)','Em branco: bússola, caderneta, GPS, martelo, lupa, trena, EPIs…'],
+['metodos','1.4.2 Métodos (texto extra)','O app já descreve GPS, medidas estruturais, fotos, croquis e levantamento estratigráfico, conforme o que você registrou.'],
+['contexto','2 Contexto geológico regional','Síntese da bibliografia. As unidades anotadas nos pontos viram subseções.'],
+['discussao','4 Discussões','Em branco: o app junta as interpretações dos pontos como rascunho.'],
+['conclusao','5 Conclusão','']];
+const MAT_DEF='bússola geológica, caderneta de campo, celular com o aplicativo Aflora (GPS, fotografias e registro digital dos pontos), cartela granulométrica, Equipamentos de Proteção Individual (EPIs), lupa de bolso, mapas topográficos e geológicos, martelo geológico e trena';
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dExt=s=>{const[y,m,d]=s.split('-');return +d+' de '+MESES[m-1]+' de '+y};
+const periodo=(a,b)=>{if(a===b)return'em '+dExt(a);const[ya,ma,da]=a.split('-'),[yb,mb,db]=b.split('-');if(ya===yb&&ma===mb)return'entre os dias '+(+da)+' e '+(+db)+' de '+MESES[mb-1]+' de '+yb;if(ya===yb)return'entre '+(+da)+' de '+MESES[ma-1]+' e '+(+db)+' de '+MESES[mb-1]+' de '+yb;return'entre '+dExt(a)+' e '+dExt(b)};
+const joinE=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const lowF=s=>{s=String(s||'').trim();return /^[A-ZÀ-Ú][a-zà-ú]/.test(s)?s[0].toLowerCase()+s.slice(1):s};
+const dot=s=>{s=String(s||'').trim();return!s?'':/[.!?…:]$/.test(s)?s:s+'.'};
+const capF=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
+const unitShort=o=>o.u_fm?'Formação '+o.u_fm:o.u_grp?'Grupo '+o.u_grp:o.u_sgp?'Subgrupo '+o.u_sgp:o.u_sgr?'Supergrupo '+o.u_sgr:o.u_mb?'Membro '+o.u_mb:'';
+const unitOfPt=p=>{const u=unitShort(p);if(u)return u;const fms=[...new Set((p.facies||[]).map(f=>f.fm).filter(Boolean))];if(fms.length)return fms.map(f=>'Formação '+f).join(' / ');const gs=[...new Set((p.facies||[]).map(f=>f.grp).filter(Boolean))];if(gs.length)return'Grupo '+gs.join(' / ');return p.unidade||''};
+
+function relOf(campo){const m=chain(campo.id).find(n=>n.type==='materia'),ds=kids(campo.id).filter(d=>d.type==='dia').map(d=>d.date).filter(Boolean).sort(),d0=meta.relDef||{};
+const base={inst1:'',inst2:'',inst3:'',titulo:'RELATÓRIO DE CAMPO',subtitulo:[m?.name,campo.name].filter(Boolean).join(' – '),local:campo.local||'',autores:'',profs:'',natureza:'',cidade:'',ano:(ds[0]||today()).slice(0,4),fonte:'Arial',refs:'',apendice:true};
+REL_TXT.forEach(([k])=>base[k]='');['inst1','inst2','inst3','autores','cidade','fonte'].forEach(k=>{if(d0[k])base[k]=d0[k]});return Object.assign(base,campo.rel||{})}
+
+function relSheet(campo,after){const r=relOf(campo),Fi=(k,l,ph,ta)=>'<div class="f"><label for="r_'+k+'">'+l+'</label>'+(ta?'<textarea id="r_'+k+'" rows="'+ta+'" placeholder="'+esc(ph||'')+'">'+esc(r[k]||'')+'</textarea>':'<input id="r_'+k+'" placeholder="'+esc(ph||'')+'" value="'+esc(r[k]||'')+'">')+'</div>';
+const o=sheet('<h3>Dados do relatório</h3><p class="note" style="margin:0 0 10px">Fica guardado neste campo. Instituição, autores e cidade ficam lembrados para os próximos relatórios. O que ficar em branco sai marcado em amarelo no Word para você completar.</p><form>'+
+'<details class="tips" open><summary>Capa e folha de rosto</summary>'+Fi('inst1','Instituição','ex.: Universidade Federal de Ouro Preto')+Fi('inst2','Escola / instituto','ex.: Escola de Minas')+Fi('inst3','Departamento','ex.: Departamento de Geologia')+
+Fi('titulo','Título','RELATÓRIO DE CAMPO')+Fi('subtitulo','Subtítulo (disciplina)','ex.: Trabalho de Campo 1 – GEO 066')+Fi('local','Área de estudo','ex.: Morro do Chapéu/Lençóis – BA')+
+Fi('autores','Autores (um por linha)','',4)+Fi('profs','Professores (um por linha)','',2)+Fi('natureza','Natureza do trabalho (folha de rosto)','Em branco: "Relatório técnico apresentado à disciplina …, como requisito parcial para aprovação."',2)+
+'<div class="row f"><div><label for="r_cidade">Cidade</label><input id="r_cidade" placeholder="ex.: Ouro Preto" value="'+esc(r.cidade)+'"></div><div><label for="r_ano">Ano</label><input id="r_ano" inputmode="numeric" value="'+esc(r.ano)+'"></div></div>'+
+'<div class="f"><label for="r_fonte">Fonte do texto</label><select id="r_fonte">'+['Arial','Times New Roman'].map(x=>'<option'+(r.fonte===x?' selected':'')+'>'+x+'</option>').join('')+'</select></div></details>'+
+'<details class="tips"><summary>Textos (pode deixar em branco e escrever no Word)</summary>'+REL_TXT.map(([k,l,ph])=>Fi(k,l,ph,k==='materiais'?2:5)).join('')+'</details>'+
+'<details class="tips"><summary>Referências</summary>'+Fi('refs','Uma por linha, no formato ABNT (o app põe em ordem alfabética)','SOBRENOME, Nome. Título. Cidade: Editora, ano.',7)+'</details>'+
+'<label class="chk" style="margin-top:12px"><input type="checkbox" id="r_apendice"'+(r.apendice!==false?' checked':'')+'> Incluir a caderneta completa como apêndice</label>'+
+'<div class="acts"><button type="button" class="btn" data-x>Cancelar</button><button class="btn p">Salvar</button></div></form>');
+const q=s=>o.querySelector(s);q('[data-x]').onclick=o.close;
+q('form').onsubmit=async e=>{e.preventDefault();const nr={};Object.keys(r).forEach(k=>{const el=q('#r_'+k);if(el)nr[k]=el.type==='checkbox'?el.checked:el.value.trim()});
+campo.rel=nr;await saveNode(campo);meta.relDef={inst1:nr.inst1,inst2:nr.inst2,inst3:nr.inst3,autores:nr.autores,cidade:nr.cidade,fonte:nr.fonte};
+await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'relDef',v:meta.relDef}));o.close();toast('Dados do relatório salvos');after&&after()}}
+
+function mapSVG(pts){const zs={};pts.forEach(p=>{const z=(p.zona||'').toUpperCase();zs[z]=(zs[z]||0)+1});const zona=Object.keys(zs).sort((a,b)=>zs[b]-zs[a])[0];
+const P=pts.filter(p=>(p.zona||'').toUpperCase()===zona).map(p=>({x:+p.e,y:+p.n,l:p.name}));if(!P.length)return null;
+let x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x)),y0=Math.min(...P.map(p=>p.y)),y1=Math.max(...P.map(p=>p.y));
+const span=Math.max(x1-x0,y1-y0,600),cx=(x0+x1)/2,cy=(y0+y1)/2,half=span*.62;x0=cx-half;x1=cx+half;y0=cy-half*.75;y1=cy+half*.75;
+const W=640,H=Math.round(W*.75),m=56,iw=W-m-20,ih=H-m-20,sx=iw/(x1-x0),X=x=>m+(x-x0)*sx,Y=y=>20+(y1-y)*sx*(ih/((y1-y0)*sx));
+const Yp=y=>20+(y1-y)/(y1-y0)*ih;
+const steps=[100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,100000];const st=steps.find(s=>(x1-x0)/s<=5)||200000;
+let g='<rect x="'+m+'" y="20" width="'+iw+'" height="'+ih+'" fill="#fff" stroke="#000" stroke-width="1.2"/>';
+for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st){const x=X(v).toFixed(1);g+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="'+(20+ih)+'" stroke="#bbb" stroke-width=".6"/><text x="'+x+'" y="'+(20+ih+14)+'" font-size="10" text-anchor="middle">'+v+'</text>'}
+for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st){const y=Yp(v).toFixed(1);g+='<line x1="'+m+'" y1="'+y+'" x2="'+(m+iw)+'" y2="'+y+'" stroke="#bbb" stroke-width=".6"/><text x="'+(m-4)+'" y="'+y+'" font-size="10" text-anchor="end" dominant-baseline="middle">'+v+'</text>'}
+const occ=[];P.forEach(p=>{const x=X(p.x),y=Yp(p.y);let ly=y-9;while(occ.some(o=>Math.abs(o.x-x)<46&&Math.abs(o.y-ly)<12))ly-=12;occ.push({x,y:ly});
+g+='<path d="M'+x.toFixed(1)+' '+(y-6).toFixed(1)+' l5.5 9.5 h-11z" fill="#c0392b" stroke="#000" stroke-width=".7"/><text x="'+(x+7).toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="11" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3">'+esc(p.l)+'</text>'});
+const nx=m+iw-26,ny=36;g+='<path d="M'+nx+' '+ny+' l8 22 l-8 -6 l-8 6z" fill="#000"/><text x="'+nx+'" y="'+(ny+34)+'" font-size="12" font-weight="700" text-anchor="middle">N</text>';
+const sb=[1,2,5].flatMap(k=>[k*10,k*100,k*1000,k*10000]).sort((a,b)=>a-b).filter(v=>v*sx<=iw*.3).pop()||100,bx=m+14,by=20+ih-16;
+g+='<rect x="'+bx+'" y="'+(by-5)+'" width="'+(sb*sx).toFixed(1)+'" height="5" fill="#000"/><text x="'+bx+'" y="'+(by-9)+'" font-size="10">0</text><text x="'+(bx+sb*sx).toFixed(1)+'" y="'+(by-9)+'" font-size="10" text-anchor="middle">'+(sb>=1000?sb/1000+' km':sb+' m')+'</text>';
+g+='<text x="'+(m+iw)+'" y="'+(H-6)+'" font-size="10" text-anchor="end">Coordenadas UTM (m) · zona '+esc(zona)+'</text>';
+return{svg:'<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" font-family="Arial,Helvetica,sans-serif">'+g+'</svg>',W,zona,n:P.length}}
+
+function pontoProse(p){const out=[],d=N[p.parent];
+let s='O ponto '+p.name+(p.ref?' ('+p.ref+')':'')+(d&&d.date?', descrito em '+fmtDate(d.date)+(p.hora?' às '+p.hora:''):'');
+if(p.e)s+=', localiza-se nas coordenadas UTM '+(p.zona?p.zona+' ':'')+p.e+' E e '+p.n+' N'+(p.alt!==''&&p.alt!=null?', a '+p.alt+' m de altitude':'');s+='.';
+const pr=[];if(p.tipo)pr.push('é do tipo '+lowF(p.tipo));if(p.dim_h||p.dim_e)pr.push('tem cerca de '+joinE([p.dim_h&&p.dim_h+' m de altura',p.dim_e&&p.dim_e+' m de extensão'].filter(Boolean)));if(p.alter)pr.push('apresenta grau de alteração '+lowF(p.alter));
+if(pr.length)s+=' O afloramento '+joinE(pr)+'.';if(p.morf)s+=' '+dot(capF(p.morf));if(p.descricao)s+=' '+dot(capF(p.descricao));out.push(s);
+if(p.litologia)out.push(dot(capF(p.litologia)));
+(p.lito||[]).forEach((l,i)=>{const f=LITF.slice(1).filter(([k])=>l[k]).map(([k,lb])=>lowF(lb)+': '+l[k]);if(f.length||l.nome)out.push((l.nome||'Litotipo '+(i+1))+(f.length?' – '+f.join('; '):'')+'.')});
+const ats=p.atitudes||[];if(ats.length||p.estruturas){let t='';if(ats.length)t='Foram medidas as seguintes atitudes ('+(isRHR(p)?'regra da mão direita, direção/mergulho':'notação Clar, direção do mergulho/mergulho')+'): '+ats.map(a=>lowF(tipoNome(a.tipo))+' '+atStr(a).split(' ').slice(1).join(' ')+(a.obs?' ('+a.obs+')':'')).join('; ')+'.';if(p.estruturas)t+=(t?' ':'')+dot(capF(p.estruturas));out.push(t)}
+if(p.amostras)out.push('Amostras: '+dot(p.amostras));return out}
+function pontoInterp(p){const t=[];if(p.rocha)t.push('A rocha foi classificada em campo como '+lowF(p.rocha)+'.');const u=unitStr(p);if(u)t.push('O afloramento foi atribuído à unidade '+u.replace(/ › /g,', ')+'.');else if(p.unidade)t.push('Unidade: '+dot(p.unidade));if(p.contexto)t.push(dot(capF(p.contexto)));if(p.interp)t.push(dot(capF(p.interp)));return t.join(' ')}
+
+async function buildABNT(scope,withFotos,prog){const root=N[scope],campo=chain(scope).find(n=>n.type==='campo'),r=relOf(campo),mat=chain(campo.id).find(n=>n.type==='materia');
+const pontos=[],walk=id=>kids(id).forEach(k=>k.type==='ponto'?pontos.push(k):walk(k.id));if(root.type==='ponto')pontos.push(root);else walk(root.id);
+const dias=[...new Set(pontos.map(p=>N[p.parent]).filter(d=>d&&d.type==='dia'))].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+const B=[],H=(lv,num,v)=>B.push({t:'H',lv,num,v}),Pp=v=>{lines(v).forEach(x=>B.push({t:'P',v:x}))},PH=v=>B.push({t:'P',v,ph:true});
+let nf=0,nt=0;const ano=r.ano||today().slice(0,4),FONTE='Fonte: os autores ('+ano+').';
+const fig=(img,cap,fonte)=>{if(!img)return;nf++;B.push({t:'fig',...img,n:nf,cap,fonte:fonte||FONTE})};
+const tab=(cap,head,rows,fonte)=>{nt++;B.push({t:'tab',n:nt,cap,head,rows,fonte:fonte||FONTE})};
+const profs=lines(r.profs),hasEst=pontos.some(p=>(p.facies||[]).length),hasAt=pontos.some(p=>(p.atitudes||[]).length),autoRefs=[];
+B.push({t:'cover',r});B.push({t:'rosto',r,profs,natureza:r.natureza||('Relatório técnico apresentado à disciplina '+(mat?.name||'[disciplina]')+(r.inst2||r.inst1?' – '+[r.inst2,r.inst1].filter(Boolean).join(', '):'')+', como requisito parcial para aprovação.')});
+B.push({t:'toc'});B.push({t:'lof'});B.push({t:'lot'});B.push({t:'body'});
+// 1 Introdução
+H(1,'1','Introdução');H(2,'1.1','Apresentação');
+if(r.apres)Pp(r.apres);else{const per=dias.length&&dias[0].date?capF(periodo(dias[0].date,dias[dias.length-1].date))+', foram':'Foram';
+Pp(per+' descritos '+pontos.length+(pontos.length===1?' ponto':' pontos')+(r.local?' na região de '+r.local:'')+(dias.length>1?', ao longo de '+dias.length+' dias de campo':'')+', nas atividades da disciplina '+(mat?.name||'[disciplina]')+(r.inst1?', da '+r.inst1:'')+(profs.length?', sob supervisão de '+joinE(profs):'')+'. Este relatório reúne a localização e a descrição dos afloramentos'+(hasAt?', as medidas estruturais':'')+(hasEst?', os perfis estratigráficos':'')+' e as interpretações obtidas em campo.')}
+H(2,'1.2','Objetivos');if(r.obj)Pp(r.obj);else PH('[Descreva os objetivos do trabalho de campo: o que se pretendia observar, descrever e interpretar.]');
+H(2,'1.3','Localização e vias de acesso');if(r.acesso)Pp(r.acesso);else PH('[Descreva a localização da área de estudo, a distância percorrida e as vias de acesso.]');
+const mp=mapSVG(pontos.filter(p=>p.e&&p.n));if(mp){Pp('A distribuição dos pontos descritos está na Figura '+(nf+1)+', e as coordenadas de cada ponto estão na Tabela 1.');const png=await svgToPng(mp.svg,mp.W);fig(png,'Localização dos pontos descritos'+(r.local?' na região de '+r.local:'')+' (coordenadas UTM, zona '+mp.zona+').')}
+H(2,'1.4','Materiais e métodos');H(3,'1.4.1','Materiais');Pp('Os recursos utilizados na execução das atividades foram: '+String(r.materiais||MAT_DEF).replace(/[.\s]+$/,'')+'.');
+H(3,'1.4.2','Métodos');const dt=[...new Set(pontos.map(p=>p.datum).filter(Boolean))];
+Pp('A posição de cada ponto foi obtida por GPS e registrada em coordenadas UTM'+(dt.length?' (datum '+dt.join(', ')+')':'')+', junto com a altitude, o horário e uma referência geográfica. Em cada afloramento foram anotados o tipo de exposição, as dimensões, o grau de alteração, a morfologia e a descrição dos litotipos (cor, granulometria, textura, mineralogia e estruturas).');
+if(hasAt){const nots=[...new Set(pontos.filter(p=>(p.atitudes||[]).length).map(p=>isRHR(p)?'regra da mão direita (direção/mergulho)':'notação Clar (direção do mergulho/mergulho)'))];const dc=+String(meta.decl||0).replace(',','.')||0;
+Pp('As atitudes de estruturas planares e lineares foram medidas com bússola e clinômetro e registradas segundo a '+joinE(nots)+(dc?', com correção da declinação magnética de '+String(dc).replace('.',',')+'°':'')+'.')}
+if(hasEst){Pp('Nos pontos com levantamento estratigráfico, as camadas foram descritas da base para o topo quanto à espessura, litologia, granulometria, seleção, arredondamento, cor, estruturas sedimentares, conteúdo fossilífero, paleocorrentes e natureza dos contatos. As fácies foram codificadas segundo Miall (1996), e as espessuras medidas em camadas inclinadas foram corrigidas para espessura real.');autoRefs.push('MIALL, A. D. The geology of fluvial deposits: sedimentary facies, basin analysis, and petroleum geology. Berlin: Springer-Verlag, 1996.')}
+if(pontos.some(p=>fotosOf(p.id).length))Pp('Os afloramentos foram documentados com fotografias, com registro da direção de visada, e com croquis esquemáticos. Os dados foram organizados no aplicativo Aflora e, no pós-campo, sintetizados em tabelas, perfis e neste relatório.');
+if(r.metodos)Pp(r.metodos);
+// 2 Contexto
+H(1,'2','Contexto geológico regional');if(r.contexto)Pp(r.contexto);else PH('[Apresente o contexto geotectônico e a estratigrafia regional com base na bibliografia, citando os autores (SOBRENOME, ano).]');
+const ug=new Map();const addU=(grp,fm,sgr)=>{if(!grp&&!fm)return;const k=grp||'';if(!ug.has(k))ug.set(k,{sgr,fms:[]});const o=ug.get(k);if(sgr&&!o.sgr)o.sgr=sgr;if(fm&&!o.fms.includes(fm))o.fms.push(fm)};
+pontos.forEach(p=>{addU(p.u_grp,p.u_fm,p.u_sgr);(p.facies||[]).forEach(f=>addU(f.grp||p.u_grp,f.fm,p.u_sgr))});
+let s2=0;for(const [g,o] of ug){if(g){s2++;H(2,'2.'+s2,'Grupo '+g+(o.sgr?' (Supergrupo '+o.sgr+')':''));PH('[Descreva o Grupo '+g+': idade, unidades, ambiente de formação e contatos.]');o.fms.forEach((fm,i)=>{H(3,'2.'+s2+'.'+(i+1),'Formação '+fm);PH('[Descreva a Formação '+fm+': idade, litologias, ambiente deposicional e contatos, segundo a bibliografia.]')})}
+else o.fms.forEach(fm=>{s2++;H(2,'2.'+s2,'Formação '+fm);PH('[Descreva a Formação '+fm+': idade, litologias, ambiente deposicional e contatos, segundo a bibliografia.]')})}
+// 3 Resultados
+H(1,'3','Resultados');H(2,'3.1','Dados de campo');
+Pp('Foram descritos '+pontos.length+(pontos.length===1?' ponto':' pontos')+(dias.length?' em '+dias.length+(dias.length===1?' dia':' dias')+' de campo':'')+'. A Tabela '+(nt+1)+' reúne a localização e a unidade geológica atribuída a cada ponto.');
+let lastD=null;const di=d=>dias.indexOf(d)+1;
+tab('Dados de campo dos pontos descritos.',['Dia','Ponto','Toponímia','Zona','E (m)','N (m)','Alt. (m)','Unidade geológica'],pontos.map(p=>{const d=N[p.parent],first=d!==lastD;lastD=d;return[first&&d?.type==='dia'?String(di(d))+(d.date?' ('+fmtDate(d.date).slice(0,5)+')':''):'',p.name,p.ref||'',p.zona||'',p.e??'',p.n??'',p.alt??'',unitOfPt(p)]}),FONTE+(dt.length?' Datum '+dt.join(', ')+'.':''));
+H(2,'3.2','Descrição dos afloramentos');
+const groups=new Map();pontos.forEach(p=>{const k=unitOfPt(p)||'Unidade não identificada';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
+const single=groups.size===1&&groups.has('Unidade não identificada');let gi=0,done=0;
+for(const [u,ps] of groups){let pre='3.2';if(!single){gi++;pre='3.2.'+gi;H(3,pre,u)}
+let pi=0;for(const p of ps){pi++;H(single?3:4,pre+'.'+pi,'Ponto '+p.name+(p.ref?' – '+p.ref:''));
+const fs=imgsOf(p.id),loc=withFotos?fs.filter(f=>f.kind==='local'):[],cro=fs.filter(f=>f.kind==='croqui'),fc=p.facies||[];
+const nfig=loc.length+cro.length+(fc.length?1:0),a=nf+1,b=nf+nfig;
+const pros=pontoProse(p);if(nfig)pros[0]+=' '+(nfig===1?'A Figura '+a+' ilustra o ponto.':'As Figuras '+a+' a '+b+' ilustram o ponto.');pros.forEach(x=>B.push({t:'P',v:x}));
+if(fc.length){Pp('O perfil estratigráfico levantado'+(p.est_unid?' ('+p.est_unid+')':'')+' tem '+fc.length+(fc.length===1?' camada':' camadas')+(fc.every(f=>+f.esp>0)?', somando '+String(+fc.reduce((s,f)=>s+(+f.esp),0).toFixed(2)).replace('.',',')+' m':'')+(p.est_atit?', com atitude geral das camadas '+p.est_atit:'')+'. A descrição das fácies está na Tabela '+(nt+1)+'.')}
+for(const f of loc){const bb=await getOne('blobs',f.id);if(bb){const[w,h]=await imgDims(f,bb.data);fig({buf:bb.data,w,h},'Ponto '+p.name+': '+(f.legenda?lowF(f.legenda).replace(/[.\s]+$/,''):'vista do afloramento')+(f.visada?' (visada para '+f.visada+')':'')+'.')}}
+for(const f of cro){const bb=await getOne('blobs',f.id);if(bb){const[w,h]=await imgDims(f,bb.data);fig({buf:bb.data,w,h},'Croqui esquemático do ponto '+p.name+(p.croq_or?', orientação '+p.croq_or:'')+(p.croq_esc?', escala '+p.croq_esc:'')+'.')}}
+if(fc.length){tab('Descrição de fácies do ponto '+p.name+' (da base para o topo).',['Código','Fácies','Esp. (m)','Descrição','Interpretação'],fc.map(f=>{const gn=f.gran?granOf(f.gran)[0]:'';return[f.cod||'',f.lit||gn,f.esp??'',[gn&&'granulometria '+lowF(gn),f.cor&&'cor '+f.cor,f.cor_alt&&'cor alterada '+f.cor_alt,f.sel&&'seleção '+lowF(f.sel),f.arr&&'grãos '+lowF(f.arr),f.estr,f.fos&&'fósseis: '+f.fos,f.paleo&&'paleocorrentes '+f.paleo,f.contato&&'contato basal '+lowF(f.contato)].filter(Boolean).join('; '),f.amb||'']}));
+const png=await svgToPng(colSVG(fc,360),360);fig(png,'Coluna estratigráfica do ponto '+p.name+'.')}
+const it=pontoInterp(p);if(it)B.push({t:'P',v:it});prog&&prog(++done/pontos.length*.8)}}
+if(hasAt){H(2,'3.3','Medidas estruturais');Pp('A Tabela '+(nt+1)+' reúne as medidas estruturais obtidas nos pontos.');
+tab('Medidas estruturais obtidas em campo.',['Ponto','Estrutura','Medida','Notação','Observação'],pontos.flatMap(p=>(p.atitudes||[]).map(a=>[p.name,tipoNome(a.tipo),atStr(a).split(' ').slice(1).join(' '),isRHR(p)?'RHR':'Clar',a.obs||''])))}
+// 4, 5
+H(1,'4','Discussões');if(r.discussao)Pp(r.discussao);else{const its=pontos.map(p=>[p,pontoInterp(p)]).filter(x=>x[1]);PH('[Integre as observações dos pontos, relacionando as unidades, os ambientes e a evolução geológica da área.'+(its.length?' Rascunho com as interpretações registradas em campo:]':']'));its.forEach(([p,t])=>B.push({t:'P',v:'Ponto '+p.name+': '+t,ph:true}))}
+H(1,'5','Conclusão');if(r.conclusao)Pp(r.conclusao);else PH('[Sintetize os principais resultados e o que eles indicam sobre a geologia da área.]');
+const refs=[...lines(r.refs)];autoRefs.forEach(x=>{if(!refs.some(y=>y.toUpperCase().startsWith(x.slice(0,6))))refs.push(x)});refs.sort((a,b)=>a.localeCompare(b,'pt'));B.push({t:'refs',items:refs});
+let apx=null;if(r.apendice!==false){const rr=await buildReport(scope,false,v=>prog&&prog(.8+v*.2));apx=rr.B.filter(b=>b.t!=='title'&&b.t!=='img').slice(1)}
+return{B,apx,r,n:pontos.length,nf,nt,campo}}
+
+function toDocxABNT(R){const{B,apx,r}=R,font=r.fonte||'Arial',media=[];let body='',id=1,firstH1=true;
+const T=(v,o={})=>'<w:r><w:rPr>'+(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.caps?'<w:caps/>':'')+(o.sz?'<w:sz w:val="'+o.sz+'"/>':'')+(o.ph?'<w:highlight w:val="yellow"/>':'')+'</w:rPr><w:t xml:space="preserve">'+wx(v)+'</w:t></w:r>';
+const P=(st,inner,ppr='')=>'<w:p><w:pPr>'+(st?'<w:pStyle w:val="'+st+'"/>':'')+ppr+'</w:pPr>'+inner+'</w:p>';
+const colW=(head,rows)=>{const w=head.map((h,i)=>{const L=Math.max(...String(h).split(/\s+/).map(x=>x.length),...rows.map(r=>Math.min(String(r[i]??'').length,90)));return Math.max(5,Math.sqrt(L)*3.2+(L>40?L/6:0))}),S=w.reduce((a,b)=>a+b,0);return w.map(x=>Math.floor(9071*x/S))};
+const grid=ws=>'<w:tblGrid>'+ws.map(x=>'<w:gridCol w:w="'+x+'"/>').join('')+'</w:tblGrid>';
+const fld=(instr,res)=>'<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> '+instr+' </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>'+res+'<w:r><w:fldChar w:fldCharType="end"/></w:r>';
+const seq=(k,n)=>'<w:fldSimple w:instr=" SEQ '+k+' \\* ARABIC "><w:r><w:t>'+n+'</w:t></w:r></w:fldSimple>';
+const sect=(type,hdr,start)=>'<w:sectPr>'+(hdr?'<w:headerReference w:type="default" r:id="rIdHdr"/>':'')+'<w:type w:val="'+type+'"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="1134" w:footer="709" w:gutter="0"/>'+(start?'<w:pgNumType w:start="'+start+'"/>':'')+'</w:sectPr>';
+const heads=B.filter(b=>b.t==='H'),figs=B.filter(b=>b.t==='fig'),tabs=B.filter(b=>b.t==='tab');
+const list=(title,instr,items)=>{if(!items.length)return'';let x=P('TitleNT',T(title));items.forEach((it,i)=>{const inner=(i===0?'<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> '+instr+' </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>':'')+T(it[1])+(i===items.length-1?'<w:r><w:fldChar w:fldCharType="end"/></w:r>':'');x+=P(it[0],inner)});return x};
+for(const b of B){
+if(b.t==='cover'){const R_=b.r,au=lines(R_.autores),inst=[R_.inst1,R_.inst2,R_.inst3].filter(Boolean);
+body+=inst.map(x=>P('Ctr',T(x,{b:true,caps:true}))).join('')||P('Ctr',T('[INSTITUIÇÃO]',{b:true,ph:true}));
+body+=P('Ctr','','<w:spacing w:before="1800"/>')+(au.length?au.map(x=>P('Ctr',T(x,{caps:true}))).join(''):P('Ctr',T('[AUTORES]',{ph:true})));
+body+=P('Ctr',T(R_.titulo||'RELATÓRIO DE CAMPO',{b:true,caps:true}),'<w:spacing w:before="2600"/>')+(R_.subtitulo?P('Ctr',T(R_.subtitulo,{caps:true})):'')+(R_.local?P('Ctr',T(R_.local,{caps:true})):'');
+const used=inst.length+Math.max(1,au.length)+3;body+=P('Ctr',T(R_.cidade||'[CIDADE]',{caps:true,ph:!R_.cidade}),'<w:spacing w:before="'+Math.max(400,13600-1800-2600-used*360-720-900)+'"/>')+P('Ctr',T(R_.ano||''),sect('nextPage'));continue}
+if(b.t==='rosto'){const R_=b.r,au=lines(R_.autores);
+body+=(au.length?au.map(x=>P('Ctr',T(x,{caps:true}))).join(''):P('Ctr',T('[AUTORES]',{ph:true})));
+body+=P('Ctr',T(R_.titulo||'RELATÓRIO DE CAMPO',{b:true,caps:true}),'<w:spacing w:before="2800"/>')+(R_.subtitulo?P('Ctr',T(R_.subtitulo,{caps:true})):'')+(R_.local?P('Ctr',T(R_.local,{caps:true})):'');
+body+=P('Nat',T(b.natureza),'<w:spacing w:before="1400"/>');if(b.profs.length)body+=P('Nat',T((b.profs.length>1?'Professores: ':'Professor(a): ')+b.profs.join('; ')),'<w:spacing w:before="240"/>');
+const used=Math.max(1,au.length)+3+4+(b.profs.length?2:0);body+=P('Ctr',T(R_.cidade||'[CIDADE]',{caps:true,ph:!R_.cidade}),'<w:spacing w:before="'+Math.max(400,13600-2800-1400-used*360-720-600)+'"/>')+P('Ctr',T(R_.ano||''));continue}
+if(b.t==='toc'){const items=heads.map(h=>['TOC'+Math.min(h.lv,4),h.num+' '+(h.lv<=2?h.v.toUpperCase():h.v)]).concat([['TOC1','REFERÊNCIAS']]).concat(apx?[['TOC1','APÊNDICE A – CADERNETA DE CAMPO DIGITAL']]:[]);
+body+=list('SUMÁRIO','TOC \\o "1-4" \\h \\z \\u',items);continue}
+if(b.t==='lof'){body+=list('LISTA DE FIGURAS','TOC \\h \\z \\c "Figura"',figs.map(f=>['TOF','Figura '+f.n+' – '+f.cap]));continue}
+if(b.t==='lot'){body+=list('LISTA DE TABELAS','TOC \\h \\z \\c "Tabela"',tabs.map(f=>['TOF','Tabela '+f.n+' – '+f.cap]));continue}
+if(b.t==='body'){body=body.replace(/<\/w:pPr>((?:(?!<\/w:pPr>).)*)$/s,(m,rest)=>sect('nextPage',false,1)+'</w:pPr>'+rest);continue}
+if(b.t==='H'){const st=b.lv===1?(firstH1?'H1N':'H1'):'H'+Math.min(b.lv,4);if(b.lv===1)firstH1=false;body+=P(st,T(b.num+' '+(b.lv<=2?b.v.toUpperCase():b.v)));continue}
+if(b.t==='P'){body+=P('',T(b.v,{ph:b.ph}));continue}
+if(b.t==='fig'){const n=id++,rid='rIdImg'+n,ext=b.png?'png':'jpeg';media.push({name:'word/media/image'+n+'.'+ext,data:new Uint8Array(b.buf),rid});
+const maxW=5760000,maxH=b.png?7920000:4680000;let W=maxW,Hh=Math.round(maxW*b.h/b.w);if(b.png&&b.w<1000){W=Math.round(b.w/2*9525);Hh=Math.round(b.h/2*9525)}if(Hh>maxH){W=Math.round(W*maxH/Hh);Hh=maxH}if(W>maxW){Hh=Math.round(Hh*maxW/W);W=maxW}
+body+=P('Caption',T('Figura ')+seq('Figura',b.n)+T(' – '+b.cap));
+body+='<w:p><w:pPr><w:pStyle w:val="Img"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+W+'" cy="'+Hh+'"/><wp:docPr id="'+n+'" name="Figura '+b.n+'"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="'+n+'" name="img'+n+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+W+'" cy="'+Hh+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+body+=P('Fonte',T(b.fonte));continue}
+if(b.t==='tab'){body+=P('Caption',T('Tabela ')+seq('Tabela',b.n)+T(' – '+b.cap));
+const ws=colW(b.head,b.rows);let ci=0;const cell=(v,h,last)=>'<w:tc><w:tcPr><w:tcW w:w="'+ws[(ci++)%ws.length]+'" w:type="dxa"/>'+(h?'<w:tcBorders><w:bottom w:val="single" w:sz="6" w:color="000000"/></w:tcBorders>':'')+'</w:tcPr><w:p><w:pPr><w:pStyle w:val="Tab"/></w:pPr>'+String(v??'').split('\n').map((l,i)=>(i?'<w:r><w:br/></w:r>':'')+T(l,{b:h})).join('')+'</w:p></w:tc>';
+body+='<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="8" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:color="000000"/><w:left w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>'+grid(ws)+
+'<w:tr><w:trPr><w:tblHeader/></w:trPr>'+b.head.map(h=>cell(h,true)).join('')+'</w:tr>'+b.rows.map(rw=>'<w:tr><w:trPr><w:cantSplit/></w:trPr>'+rw.map(c=>cell(c)).join('')+'</w:tr>').join('')+'</w:tbl>';
+body+=P('Fonte',T(b.fonte));continue}
+if(b.t==='refs'){body+=P('TitleT',T('REFERÊNCIAS'));if(b.items.length)b.items.forEach(x=>body+=P('Ref',T(x)));else body+=P('Ref',T('[Inclua aqui as referências citadas no texto, em ordem alfabética, segundo a ABNT NBR 6023.]',{ph:true}));continue}}
+if(apx){body+=P('TitleT',T('APÊNDICE A – CADERNETA DE CAMPO DIGITAL'));
+for(const b of apx){if(b.t==='h1')body+=P('AH1',T(b.v));else if(b.t==='h2')body+=P('AH2',T(b.v));else if(b.t==='h3')body+=P('AH3',T(b.v));else if(b.t==='sec')body+=P('AH4',T(b.v));
+else if(b.t==='p')body+=P('Apx',T(b.v,{b:b.b}));else if(b.t==='kv')body+=P('Apx',T(b.k+': ',{b:true})+T(b.v));
+else if(b.t==='table'){const ws=colW(b.head,b.rows);let ci=0;const cell=(v,h)=>'<w:tc><w:tcPr><w:tcW w:w="'+ws[(ci++)%ws.length]+'" w:type="dxa"/>'+(h?'<w:tcBorders><w:bottom w:val="single" w:sz="6" w:color="000000"/></w:tcBorders>':'')+'</w:tcPr><w:p><w:pPr><w:pStyle w:val="Tab"/></w:pPr>'+T(String(v??''),{b:h,sz:16})+'</w:p></w:tc>';
+body+='<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="8" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:color="000000"/></w:tblBorders></w:tblPr>'+grid(ws)+'<w:tr><w:trPr><w:tblHeader/></w:trPr>'+b.head.map(h=>cell(h,true)).join('')+'</w:tr>'+b.rows.map(rw=>'<w:tr>'+rw.map(c=>cell(c)).join('')+'</w:tr>').join('')+'</w:tbl>'+P('Apx','')}}}
+const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>'+body+sect('nextPage',true)+'</w:body></w:document>';
+const ps=(id,name,ppr,rpr,o={})=>'<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+name+'"/><w:basedOn w:val="Normal"/><w:next w:val="'+(o.next||'Normal')+'"/><w:qFormat/><w:pPr>'+ppr+'</w:pPr><w:rPr>'+rpr+'</w:rPr></w:style>';
+const noInd='<w:ind w:firstLine="0"/>',hd=(lvl,pb)=>'<w:keepNext/>'+(pb?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="'+(pb?0:360)+'" w:after="360"/>'+noInd+'<w:jc w:val="left"/><w:outlineLvl w:val="'+lvl+'"/>';
+const toc=(id,lvl,rpr,ind)=>ps(id,'toc '+lvl,'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9061"/></w:tabs><w:spacing w:after="0"/><w:ind w:left="'+ind+'" w:firstLine="0"/><w:jc w:val="left"/>',rpr);
+const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:eastAsia="'+font+'"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="709"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+
+ps('H1N','heading 1',hd(0,false),'<w:b/><w:caps/>')+ps('H1','Título 1 (nova página)',hd(0,true),'<w:b/><w:caps/>')+ps('H2','heading 2',hd(1),'<w:caps/>')+ps('H3','heading 3',hd(2),'<w:b/>')+ps('H4','heading 4',hd(3),'<w:i/>')+
+ps('TitleNT','Título sem indicativo','<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="360"/>'+noInd+'<w:jc w:val="center"/>','<w:b/><w:caps/>')+
+ps('TitleT','Título sem indicativo (sumário)','<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="360"/>'+noInd+'<w:jc w:val="center"/><w:outlineLvl w:val="0"/>','<w:b/><w:caps/>')+
+ps('Ctr','Capa',noInd+'<w:jc w:val="center"/>','')+ps('Nat','Natureza do trabalho','<w:spacing w:line="240" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="both"/>','<w:sz w:val="22"/>')+
+ps('Caption','caption','<w:keepNext/><w:spacing w:before="240" w:after="60" w:line="240" w:lineRule="auto"/>'+noInd+'<w:jc w:val="center"/>','<w:sz w:val="20"/>')+
+ps('Img','Figura','<w:keepNext/><w:spacing w:line="240" w:lineRule="auto"/>'+noInd+'<w:jc w:val="center"/>','')+
+ps('Fonte','Fonte','<w:spacing w:before="60" w:after="240" w:line="240" w:lineRule="auto"/>'+noInd+'<w:jc w:val="center"/>','<w:sz w:val="20"/>')+
+ps('Tab','Texto de tabela','<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>'+noInd+'<w:jc w:val="left"/>','<w:sz w:val="20"/>')+
+ps('Ref','Referência','<w:spacing w:after="240" w:line="240" w:lineRule="auto"/>'+noInd+'<w:jc w:val="left"/>','')+
+ps('Apx','Apêndice','<w:spacing w:after="40" w:line="276" w:lineRule="auto"/>'+noInd+'<w:jc w:val="left"/>','<w:sz w:val="22"/>')+
+ps('AH1','Apêndice 1','<w:keepNext/><w:spacing w:before="360" w:after="120"/>'+noInd+'<w:jc w:val="left"/>','<w:b/><w:caps/>')+ps('AH2','Apêndice 2','<w:keepNext/><w:spacing w:before="240" w:after="80"/>'+noInd+'<w:jc w:val="left"/>','<w:b/>')+
+ps('AH3','Apêndice 3','<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="000000"/></w:pBdr><w:spacing w:before="240" w:after="80"/>'+noInd+'<w:jc w:val="left"/>','<w:b/>')+ps('AH4','Apêndice 4','<w:keepNext/><w:spacing w:before="120" w:after="40"/>'+noInd+'<w:jc w:val="left"/>','<w:b/><w:i/><w:sz w:val="22"/>')+
+toc('TOC1',1,'<w:b/><w:caps/>',0)+toc('TOC2',2,'<w:caps/>',0)+toc('TOC3',3,'<w:b/>',0)+toc('TOC4',4,'<w:i/>',0)+toc('TOF','table of figures','',0)+
+'<w:style w:type="paragraph" w:styleId="Header"><w:name w:val="header"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:firstLine="0"/><w:jc w:val="right"/></w:pPr><w:rPr><w:sz w:val="20"/></w:rPr></w:style></w:styles>';
+const hdr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr>'+fld('PAGE','<w:r><w:t>1</w:t></w:r>')+'</w:p></w:hdr>';
+const settings='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:updateFields w:val="true"/><w:defaultTabStop w:val="709"/><w:lang w:val="pt-BR"/></w:settings>';
+const enc=new TextEncoder();
+const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>';
+const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+const RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const drels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdSt" Type="'+RT+'styles" Target="styles.xml"/><Relationship Id="rIdSet" Type="'+RT+'settings" Target="settings.xml"/><Relationship Id="rIdHdr" Type="'+RT+'header" Target="header1.xml"/>'+media.map(m=>'<Relationship Id="'+m.rid+'" Type="'+RT+'image" Target="'+m.name.replace('word/','')+'"/>').join('')+'</Relationships>';
+return makeZip([{name:'[Content_Types].xml',data:enc.encode(ct)},{name:'_rels/.rels',data:enc.encode(rels)},{name:'word/document.xml',data:enc.encode(doc)},{name:'word/styles.xml',data:enc.encode(styles)},{name:'word/settings.xml',data:enc.encode(settings)},{name:'word/header1.xml',data:enc.encode(hdr)},{name:'word/_rels/document.xml.rels',data:enc.encode(drels)},...media.map(m=>({name:m.name,data:m.data}))])}
+
+function docSheet(scope){const root=scope&&scope!=='root'?N[scope]:null,canPrint=!inClaude(),campo=root?chain(root.id).find(n=>n.type==='campo'):null;
+const ab=!!campo,rel=campo?relOf(campo):null;
+const o=sheet('<h3>Relatório em documento</h3><p>'+(root?'Pontos de <b>'+esc(nodeLabel(root))+'</b>':'Todos os pontos')+'.</p>'+
+(ab?'<div class="list" style="margin-bottom:12px"><label class="chk" style="margin:0"><input type="radio" name="mdl" value="abnt" checked> Relatório técnico (ABNT)</label><p class="note" style="margin:-6px 0 6px 32px">Capa, folha de rosto, sumário, listas de figuras e tabelas, introdução, métodos, contexto, resultados com tabelas e figuras numeradas, discussões, conclusão e referências.</p>'+
+'<label class="chk" style="margin:0"><input type="radio" name="mdl" value="cad"> Caderneta (ponto a ponto)</label></div>'+
+'<button class="btn w" data-rel style="margin-bottom:12px">Dados do relatório (capa, autores, textos)'+(rel.autores?' ✓':'')+'</button>':'')+
 '<label class="chk"><input type="checkbox" id="wf" checked> Incluir as fotos no documento</label><div class="prog" hidden id="dpw"><i id="dp"></i></div>'+
 '<div class="list"><button class="btn p w" data-docx>Word (.docx)</button>'+(canPrint?'<button class="btn w" data-pdf>PDF (imprimir › salvar em PDF)</button>':'')+'<button class="btn w" data-c>Fechar</button></div>'+
-'<p class="note" style="margin-top:12px">'+(canPrint?'No iPhone, em <b>PDF</b> abre a tela de impressão: toque em <b>Compartilhar</b> (ou abra a prévia com dois dedos) e salve em Arquivos.':'Para PDF: abra o .docx no Word ou no Pages e use <b>Exportar › PDF</b>. No app instalado aparece também o botão de PDF direto.')+'</p>');
+'<p class="note" style="margin-top:12px" id="dnote"></p>');
 const q=s=>o.querySelector(s);q('[data-c]').onclick=o.close;const prog=v=>{q('#dpw').hidden=false;q('#dp').style.width=Math.round(v*100)+'%'};
-q('[data-docx]').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;btn.textContent='Montando…';try{const r=await buildReport(scope,q('#wf').checked,prog);if(!r.n){toast('Nenhum ponto para exportar.');btn.disabled=false;btn.textContent='Word (.docx)';return}
-const blob=toDocx(r.B),name='aflora-relatorio-'+(root?safe(nodeLabel(root)).replace(/\s+/g,'-')+'-':'')+today()+'.docx';btn.disabled=false;btn.textContent='Salvar '+name.slice(0,28)+'… ('+MB(blob.size)+')';
+const mdl=()=>ab&&q('input[name=mdl]:checked').value==='abnt';
+const note=()=>{const a=mdl();q('#dnote').innerHTML=a?'No padrão ABNT: A4, margens 3/2 cm, fonte 12, espaço 1,5, seções numeradas, legendas com fonte e páginas numeradas a partir da introdução. Ao abrir no Word, aceite <b>atualizar os campos</b> para o sumário ganhar os números de página. Para PDF, exporte pelo Word ou pelo Pages. O que estiver <b>em amarelo</b> é para você completar.':(canPrint?'No iPhone, em <b>PDF</b> abre a tela de impressão: toque em <b>Compartilhar</b> e salve em Arquivos.':'Para PDF: abra o .docx no Word ou no Pages e use <b>Exportar › PDF</b>.');const pdf=q('[data-pdf]');if(pdf)pdf.style.display=a?'none':''};
+o.querySelectorAll('input[name=mdl]').forEach(x=>x.onchange=note);note();
+const rb=q('[data-rel]');if(rb)rb.onclick=()=>relSheet(campo,()=>{rb.textContent='Dados do relatório (capa, autores, textos)'+(relOf(campo).autores?' ✓':'')});
+q('[data-docx]').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;btn.textContent='Montando…';const a=mdl();try{let blob,n;
+if(a){const R=await buildABNT(scope,q('#wf').checked,prog);n=R.n;if(n)blob=toDocxABNT(R)}else{const r=await buildReport(scope,q('#wf').checked,prog);n=r.n;if(n)blob=toDocx(r.B)}
+if(!n){toast('Nenhum ponto para exportar.');btn.disabled=false;btn.textContent='Word (.docx)';return}
+const name=(a?'relatorio-':'aflora-caderneta-')+(root?safe(nodeLabel(root)).replace(/\s+/g,'-')+'-':'')+today()+'.docx';btn.disabled=false;btn.textContent='Salvar '+name.slice(0,28)+'… ('+MB(blob.size)+')';
 btn.onclick=async()=>{if(await saveFile(blob,name)){o.close();toast('Documento salvo')}}}catch(err){console.error(err);btn.disabled=false;btn.textContent='Word (.docx)';toast('Erro ao montar o documento: '+err.message)}};
 const pdf=q('[data-pdf]');if(pdf)pdf.onclick=async()=>{pdf.disabled=true;pdf.textContent='Montando…';const r=await buildReport(scope,q('#wf').checked,prog);o.close();printReport(r.B)}}
 
+/* ---------- semestre, computador, atalhos e liberar espaço ---------- */
+function semAuto(c){const ds=kids(c.id).filter(d=>d.type==='dia'&&d.date).map(d=>d.date).sort();let y,m;if(ds.length){[y,m]=ds[0].split('-')}else{const t=new Date(c.created||Date.now());y=t.getFullYear();m=t.getMonth()+1}return y+'.'+(+m<=7?1:2)}
+const semOf=c=>c.semestre||semAuto(c);
+function campoInfo(c){const nodes=[c,...descend(c.id)],pts=nodes.filter(n=>n.type==='ponto'),fs=pts.flatMap(p=>fotosOf(p.id)),size=fs.reduce((s,f)=>s+(f.size||0),0);
+const last=Math.max(...nodes.map(n=>n.updated||n.created||0),...fs.map(f=>f.created||0)),bk=Math.max(meta.backup||0,meta['bk_'+c.id]||0);return{pts:pts.length,fotos:fs.length,size,last,bk,safe:bk>=last}}
+function freeSheet(){const cs=Object.values(N).filter(n=>n.type==='campo').map(c=>({c,i:campoInfo(c)})).sort((a,b)=>b.i.size-a.i.size);
+const o=sheet('<h3>Liberar espaço no celular</h3><p>Apague do celular os campos que você já guardou (no iCloud ou no computador). Os campos marcados com <b>✓ salvo</b> não mudaram desde o último backup.</p>'+
+(cs.length?'<div class="atl">'+cs.map(({c,i})=>'<label class="frow"><input type="checkbox" data-del="'+esc(c.id)+'"><span><b>'+esc(N[c.parent]?.name||'')+' › '+esc(c.name)+'</b><br><span class="s">'+esc(semOf(c))+' · '+i.pts+' pontos · '+i.fotos+' arquivos · '+MB(i.size)+'</span><br><span class="'+(i.safe?'okt':'badt')+'">'+(i.safe?'✓ salvo no backup de '+new Date(i.bk).toLocaleDateString('pt-BR'):'⚠ mudou depois do último backup')+'</span></span></label>').join('')+'</div>':'<div class="empty">Nenhum campo ainda.</div>')+
+'<div class="acts" style="margin-top:12px"><button class="btn" data-c>Fechar</button><button class="btn d" data-go2>Apagar selecionados do celular</button></div>');
+o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-go2]').onclick=async()=>{const sel=[...o.querySelectorAll('[data-del]:checked')].map(x=>N[x.dataset.del]);if(!sel.length){toast('Marque pelo menos um campo.');return}
+const risky=sel.filter(c=>!campoInfo(c).safe);o.close();
+if(!await confirmBox('Apagar '+sel.length+(sel.length===1?' campo':' campos')+' do celular?',(risky.length?'<b>Atenção:</b> '+risky.map(c=>esc(c.name)).join(', ')+(risky.length===1?' mudou':' mudaram')+' depois do último backup e essas mudanças vão se perder. ':'')+'Só apaga deste aparelho: o que está no iCloud ou no computador continua lá, e dá para trazer de volta com Restaurar.','Apagar do celular'))return;
+for(const c of sel){const sub=descend(c.id),fs=[c,...sub].filter(x=>x.type==='ponto').flatMap(p=>fotosOf(p.id)),ids=[c,...sub].map(x=>x.id);
+await tx(['nodes','fotos','thumbs','blobs'],'readwrite',t=>{ids.forEach(i=>t.objectStore('nodes').delete(i));fs.forEach(f=>['fotos','thumbs','blobs'].forEach(s=>t.objectStore(s).delete(f.id)))});ids.forEach(i=>delete N[i]);fs.forEach(f=>delete F[f.id])}
+cur='root';render();toast(sel.length+(sel.length===1?' campo apagado':' campos apagados')+' do celular')}}
+function pcSheet(){const url=meta.pc||'';
+const o=sheet('<h3>Guardar no computador</h3><p>Um programinha em Python no seu computador recebe os backups pelo Wi-Fi e guarda tudo em pastas <b>por semestre › matéria › campo › dia › ponto</b>, com as fotos e um texto de cada ponto. Pelo navegador você vê os campos e baixa qualquer um de volta para o celular.</p>'+
+'<ol class="steps"><li>No computador, rode <b>aflora_servidor.py</b> (eu te mandei o arquivo). Ele mostra um endereço como <b>http://192.168.0.10:8765</b>.</li><li>Celular e computador no <b>mesmo Wi-Fi</b>.</li><li>Aqui, salve um <b>backup</b> e depois mande o .zip pela página do computador ou pelo atalho <b>Enviar Aflora</b>.</li></ol>'+
+'<div class="f"><label for="pcu">Endereço do computador</label><input id="pcu" inputmode="url" placeholder="http://192.168.0.10:8765" value="'+esc(url)+'"></div>'+
+'<div class="list"><a class="btn p w" id="pco" href="#" target="_blank" rel="noopener">Abrir página do computador</a><button class="btn w" data-bk3>Salvar backup agora</button><button class="btn w" data-free>Liberar espaço: apagar campos do celular</button><button class="btn w" data-c>Fechar</button></div>'+
+'<p class="note" style="margin-top:12px">O app não manda direto para o computador porque o iPhone bloqueia um site seguro (https) de falar com um endereço http da rede de casa. Por isso o envio passa pela página do computador ou pelo atalho.</p>');
+const inp=o.querySelector('#pcu'),a=o.querySelector('#pco'),fix=v=>{v=v.trim();if(v&&!/^https?:\/\//.test(v))v='http://'+v;return v.replace(/\/+$/,'')};
+const upd=()=>{const v=fix(inp.value);a.href=v||'#';a.classList.toggle('dis',!v)};upd();inp.addEventListener('input',upd);
+inp.addEventListener('change',async()=>{meta.pc=fix(inp.value);await tx(['meta'],'readwrite',t=>t.objectStore('meta').put({k:'pc',v:meta.pc}))});
+a.addEventListener('click',e=>{if(!fix(inp.value)){e.preventDefault();toast('Digite o endereço que aparece no computador.')}});
+o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-bk3]').onclick=()=>{o.close();exportZip('root')};o.querySelector('[data-free]').onclick=()=>{o.close();freeSheet()}}
+function shortcutSheet(){const pc=(meta.pc||'http://SEU-IP:8765')+'/enviar';
+const o=sheet('<h3>Atalhos do iPhone</h3><p>Dá para ter um ícone na Tela de Início igual ao <b>SalvarNexus</b>. Monte no app <b>Atalhos</b> (uma vez só):</p>'+
+'<div class="card" style="background:var(--field)"><h3 style="font-size:16px">1. “Salvar Aflora” — guarda o backup numa pasta fixa</h3><ol class="steps"><li>Atalhos › <b>+</b> › nome <b>Salvar Aflora</b>.</li><li>Em <b>ⓘ Detalhes</b>, ligue <b>Mostrar na Folha de Compartilhamento</b> (recebe <b>Arquivos</b>).</li><li>Adicione a ação <b>Salvar Arquivo</b>: salvar a <i>Entrada do Atalho</i> em <b>iCloud Drive › Aflora</b>, com <b>Perguntar Onde Salvar</b> desligado.</li></ol><p class="note">Uso: Backup › Salvar arquivo › na folha de compartilhamento, toque em <b>Salvar Aflora</b>.</p></div>'+
+'<div class="card" style="background:var(--field)"><h3 style="font-size:16px">2. “Enviar Aflora” — ícone que manda o último backup ao computador</h3><ol class="steps"><li>Novo atalho <b>Enviar Aflora</b>.</li><li><b>Obter Conteúdo da Pasta</b>: iCloud Drive › Aflora.</li><li><b>Filtrar Arquivos</b>: ordenar por <b>Data de Criação</b>, <b>Mais Recente Primeiro</b>, limite <b>1</b>.</li><li><b>Obter Conteúdo da URL</b>: <span class="lcdc" style="font-size:13px">'+esc(pc)+'</span>, método <b>POST</b>, corpo <b>Arquivo</b> = arquivo filtrado.</li><li><b>Mostrar Notificação</b> com o <i>Conteúdo da URL</i>.</li><li>Em ⓘ, toque em <b>Adicionar à Tela de Início</b> e escolha o ícone.</li></ol><p class="note">O computador precisa estar com o servidor aberto e no mesmo Wi-Fi.</p></div>'+
+'<p class="note">Um atalho não consegue abrir o Aflora e apertar Backup sozinho (o iPhone separa os dados dos apps da Tela de Início). Por isso o fluxo é: Backup aqui › Salvar Aflora › ícone Enviar Aflora.</p><div class="acts"><button class="btn" data-c>Fechar</button><button class="btn p" data-bk4>Salvar backup agora</button></div>');
+o.querySelector('[data-c]').onclick=o.close;o.querySelector('[data-bk4]').onclick=()=>{o.close();exportZip('root')}}
+
+/* ---------- listas com "Outro (escrever)" ---------- */
+const TIPOS_AF=['In situ','Bloco rolado','Matacão','Saprolito','Lajedo','Paredão / escarpa','Corte de estrada','Talude','Leito de drenagem','Cachoeira','Margem de rio','Cava / mina','Pedreira','Voçoroca','Barranco','Trincheira','Perfil de solo','Testemunho de sondagem'];
+function tselC(p,k,l,opts){const v=p[k]||'',custom=v&&!opts.includes(v);
+return'<div class="f">'+lab('p_'+k+'_s',l)+'<select id="p_'+k+'_s" data-sel="'+k+'"><option value="">—</option>'+opts.map(x=>'<option'+(v===x?' selected':'')+'>'+esc(x)+'</option>').join('')+'<option value="__o"'+(custom?' selected':'')+'>Outro (escrever)…</option></select>'+
+'<input id="p_'+k+'" data-k="'+k+'" placeholder="Escreva aqui" value="'+esc(custom?v:'')+'"'+(custom?'':' hidden')+' style="margin-top:6px"></div>'}
+document.addEventListener('change',e=>{const k=e.target.dataset?.sel;if(!k||!N[cur])return;const p=N[cur],inp=document.getElementById('p_'+k);
+if(e.target.value==='__o'){inp.hidden=false;inp.value='';p[k]='';inp.focus()}else{inp.hidden=true;inp.value='';p[k]=e.target.value}saveNode(p)});
+
+/* ---------- unidades litoestratigráficas ---------- */
+function unitDatalists(){const vals={};Object.values(N).forEach(n=>{UNITS.forEach(([k])=>{if(n[k])(vals[k]=vals[k]||new Set).add(n[k])});(n.facies||[]).forEach(f=>[['grp','u_grp'],['fm','u_fm'],['mb','u_mb']].forEach(([a,b])=>{if(f[a])(vals[b]=vals[b]||new Set).add(f[a])}))});
+return UNITS.map(([k])=>'<datalist id="dl_'+k+'">'+[...(vals[k]||[])].map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>').join('')}
+const unitsBlock=p=>'<div class="ugrid">'+UNITS.map(([k,l,ph])=>tin(p,k,l,ph,{list:'dl_'+k})).join('')+'</div>'+unitDatalists();
+const unitStr=o=>UNITS.filter(([k])=>o[k]).map(([k,l])=>l+' '+o[k]).join(' › ');
+
+/* ---------- bússola ---------- */
+const card8=az=>['N','NE','E','SE','S','SW','W','NW'][Math.round((((az%360)+360)%360)/45)%8];
+const quad=az=>{az=((az%360)+360)%360;const r=Math.round;if(az<=90)return'N'+r(az)+'E';if(az<180)return'S'+r(180-az)+'E';if(az<270)return'S'+r(az-180)+'W';return'N'+r(360-az)+'W'};
+function compassSheet(onUse){const ticks=Array.from({length:72},(_,i)=>{const a=i*5,l=a%30===0?14:a%10===0?9:5;return'<line x1="0" y1="-118" x2="0" y2="'+(-118+l)+'" transform="rotate('+a+')" stroke="currentColor" stroke-width="'+(a%30===0?2:1)+'"/>'}).join('')+
+[['N',0],['E',90],['S',180],['W',270]].map(([t,a])=>'<text transform="rotate('+a+') translate(0 -88)" text-anchor="middle" dominant-baseline="middle" class="cr'+(t==='N'?' n':'')+'">'+t+'</text>').join('')+
+[30,60,120,150,210,240,300,330].map(a=>'<text transform="rotate('+a+') translate(0 -90)" text-anchor="middle" dominant-baseline="middle" class="cr s">'+a+'</text>').join('');
+const o=sheet('<h3>Bússola</h3><div class="cmp"><svg viewBox="-130 -130 260 260"><defs><radialGradient id="cg" cx="50%" cy="40%"><stop offset="0" stop-color="#fdfeff"/><stop offset=".7" stop-color="#d9e0ea"/><stop offset="1" stop-color="#9aa6b6"/></radialGradient></defs><circle r="126" fill="url(#cg)" stroke="#7d8a9e" stroke-width="2"/><path id="carc" fill="#e3261b" opacity=".85" d=""/><g id="rose" style="color:#0f1d33">'+ticks+'</g><path d="M0 -122 L8 -104 L-8 -104Z" fill="#e0561b"/><g id="cmk" style="display:none"><path d="M0 -129 L7 -119 L-7 -119Z" fill="#e3261b" stroke="#fff" stroke-width="1"/></g><line x1="0" y1="-60" x2="0" y2="60" stroke="#1d55c4" stroke-width="1" opacity=".4"/><circle r="30" fill="url(#jw)" opacity=".0"/><circle r="6" fill="#1d55c4"/></svg></div>'+
+'<div class="lcd" style="text-align:center"><div class="top"><span id="cst">PARADA</span><span id="cdc">DECL. '+esc(meta.decl||0)+'°</span></div><b id="caz" style="font-size:44px;font-weight:400">---°</b><div id="cq" style="font-size:20px">—</div><div id="cdv" style="font-size:14px;min-height:18px"></div></div>'+
+'<p class="note" id="cn" style="margin:0 0 10px">Segure o celular deitado, com o <b>topo apontando para o alvo</b>. A declinação magnética vem da tela de medidas. <b>Toque na bússola</b> para marcar um rumo: a faixa vermelha mostra quanto você se desviou dele.</p>'+
+'<div class="acts"><button class="btn p" id="cgo">Ligar bússola</button>'+(onUse?'<button class="btn" id="cuse" disabled>Usar</button>':'')+'<button class="btn" data-c>Fechar</button></div>');
+let stop=null,az=null,lock=false,sx=0,sy=0,n=0,tgt=null;const q=s=>o.querySelector(s),decl=+String(meta.decl||0).replace(',','.')||0;
+const pt=(r,t)=>(r*Math.sin(t*R)).toFixed(2)+' '+(-r*Math.cos(t*R)).toFixed(2);
+const show=()=>{if(az==null)return;q('#rose').style.transform='rotate('+(-az)+'deg)';q('#caz').textContent=Math.round(az)%360+'° '+card8(az);q('#cq').textContent=quad(az);
+const mk=q('#cmk'),ar=q('#carc');if(tgt==null){mk.style.display='none';ar.setAttribute('d','');q('#cdv').textContent='';return}
+const dv=((tgt-az+540)%360)-180,sw=dv>0?1:0;mk.style.display='';mk.setAttribute('transform','rotate('+dv.toFixed(1)+')');
+ar.setAttribute('d',Math.abs(dv)<.5?'':'M'+pt(119,0)+' A119 119 0 0 '+sw+' '+pt(119,dv)+' L'+pt(80,dv)+' A80 80 0 0 '+(1-sw)+' '+pt(80,0)+'Z');
+q('#cdv').textContent='RUMO '+P3(tgt)+'° '+card8(tgt)+' · '+(Math.abs(dv)<1?'NO RUMO':(dv>0?'vire '+Math.round(dv)+'° à direita':'vire '+Math.round(-dv)+'° à esquerda'))};
+q('.cmp svg').onclick=()=>{if(az==null)return;tgt=tgt==null?az:null;show()};
+const start=async()=>{try{if(typeof DeviceOrientationEvent==='undefined')throw Error('sem sensor');if(typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw Error('permissão negada')}
+let got=false;const h=e=>{const hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(hd==null||lock)return;got=true;n++;const k=n<4?1/n:.25,a=(hd+decl)*R;sx+=(Math.sin(a)-sx)*k;sy+=(Math.cos(a)-sy)*k;az=(Math.atan2(sx,sy)/R+360)%360;show();q('#cst').textContent='MEDINDO';const u=q('#cuse');if(u)u.disabled=false};
+const ev='ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation';window.addEventListener(ev,h);stop=()=>window.removeEventListener(ev,h);
+setTimeout(()=>{if(!got){q('#cn').textContent='O celular não mandou a direção. A bússola só funciona no app instalado, com permissão de Movimento e Orientação (Ajustes › Safari).';q('#cst').textContent='SEM SINAL'}},2000);q('#cgo').textContent='Travar'}
+catch(e){q('#cn').textContent='Não deu para ligar a bússola ('+e.message+'). Ela só funciona no app instalado no celular.'}};
+q('#cgo').onclick=()=>{if(!stop)return start();lock=!lock;q('#cgo').textContent=lock?'Destravar':'Travar';q('#cst').textContent=lock?'TRAVADA':'MEDINDO'};
+const close=o.close;o.close=()=>{stop?.();close()};q('[data-c]').onclick=o.close;const u=q('#cuse');if(u)u.onclick=()=>{if(az!=null)onUse(az);o.close()}}
+
 /* ---------- cliques ---------- */
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.closest('.ov'))return;const d=t.dataset;
-if(d.go)return go(d.go);if(d.lit!=null)return litSheet(N[cur],+d.lit);if(d.fc!=null)return fcSheet(N[cur],+d.fc);if(d.fcup!=null)return fcMove(N[cur],+d.fcup,1);if(d.fcdn!=null)return fcMove(N[cur],+d.fcdn,-1);if(d.at!=null)return atSheet(N[cur],+d.at);if(d.delau)return delAudio(d.delau);if(d.more)return moreMenu(d.more);if(d.foto)return viewFoto(d.foto);if(d.cam)return pick(d.cam,true);if(d.gal)return pick(d.gal,false);
+if(d.go)return go(d.go);if(d.lit!=null)return litSheet(N[cur],+d.lit);if(d.fc!=null)return fcSheet(N[cur],+d.fc);if(d.fcup!=null)return fcMove(N[cur],+d.fcup,1);if(d.fcdn!=null)return fcMove(N[cur],+d.fcdn,-1);if(d.at!=null)return atSheet(N[cur],+d.at);if(d.delau)return delAudio(d.delau);if(d.dlau)return dlAudio(d.dlau);if(d.more)return moreMenu(d.more);if(d.foto)return viewFoto(d.foto);if(d.cam)return pick(d.cam,true);if(d.gal)return pick(d.gal,false);
 const n=N[cur];switch(d.act){
 case'add':return cur==='root'?editNode('materia',null,'root'):n.type==='dia'?newPonto(n):editNode(LV[n.type].next,null,n.id);
 case'coord':return coordSheet(n);case'backup':return backupSheet();case'exportScope':return exportZip(cur);
 case'inst':return installSheet();case'insthide':meta.instHide=1;await tx(['meta'],'readwrite',t2=>t2.objectStore('meta').put({k:'instHide',v:1}));return render();
-case'dit':return toggleDict();case'fcadd':return fcSheet(n,null);case'estrat':return toggleEstrat(n);case'litadd':return litSheet(n,null);case'croq':return blankCroqui(n);case'diagps':return diaGPS(n,t);case'doc':return docSheet(cur);case'atadd':return atSheet(n,null);case'map':return mapSheet(cur);case'kml':return exportKML(cur);case'rec':return toggleRec(t);case'aud':return pickAudio();
+case'dit':return toggleDict();case'fcadd':return fcSheet(n,null);case'estrat':return toggleEstrat(n);case'litadd':return litSheet(n,null);case'croq':return blankCroqui(n);case'diagps':return diaGPS(n,t);case'doc':return docSheet(cur);case'compass':return compassSheet(null);case'atadd':return atSheet(n,null);case'map':return mapSheet(cur);case'kml':return exportKML(cur);case'rec':return toggleRec(t);case'aud':return pickAudio();
 case'nextp':return newPonto(N[n.parent]);case'delp':return delNode(n);
 case'copy':try{await navigator.clipboard.writeText(pontoText(n));toast('Texto copiado')}catch(err){const o=sheet('<h3>Texto do ponto</h3><textarea style="min-height:220px" readonly>'+esc(pontoText(n))+'</textarea><div class="acts" style="margin-top:10px"><button class="btn" data-c>Fechar</button></div>');o.querySelector('[data-c]').onclick=o.close}return}});
-$('#bk').onclick=backupSheet;
+$('#bk').onclick=backupSheet;$('#cmpb').onclick=()=>compassSheet(null);
 
 /* ---------- início ---------- */
 (async()=>{try{db=await openDB();const[ns,fs,ms]=await Promise.all([getAll('nodes'),getAll('fotos'),getAll('meta')]);ns.forEach(n=>N[n.id]=n);fs.forEach(f=>F[f.id]=f);ms.forEach(m=>meta[m.k]=m.v);updBk();render()}
